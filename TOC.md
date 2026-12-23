@@ -50,3 +50,7 @@
   - [08-1. UPDATE·DELETE 는 WHERE 부터: 커밋과 롤백](pages/08-1-write.md)
   - [08-2. 운영 DB에서 지킬 것](pages/08-2-prod.md)
   - [08-3. 개인정보 컬럼 다루기와 마스킹 습관](pages/08-3-privacy.md)
+- [09. AI와 함께 쓰는 SQL](pages/09-ai.md)
+  - [09-1. 말로 쿼리 만들기: 표 구조를 알려 주는 요청 틀](pages/09-1-ask.md)
+  - [09-2. AI가 쓴 쿼리 검증하기](pages/09-2-verify.md)
+  - [09-3. AI에게 넣으면 안 되는 데이터](pages/09-3-never.md)
