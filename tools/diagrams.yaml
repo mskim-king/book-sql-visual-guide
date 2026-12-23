@@ -737,3 +737,163 @@ diagrams:
       - { icon: "➕", title: + order_items, desc: "주문 *상품 줄*이 붙음\n1:N", color: cyan, ex: "8행 (늘어남)" }
       - { icon: "🏷️", title: + products, desc: "상품은 *줄마다 하나*", color: emerald, ex: "8행 (그대로)" }
       - { icon: "👤", title: + customers, desc: "*INNER*면 106번 빠짐\n*LEFT*면 유지", color: purple, ex: "INNER 7행 / LEFT 8행" }
+
+  # ───────────── 04장 ANSI와 예전 방식 ─────────────
+  - file: p04-1-comic-two-ways.png
+    kicker: 04-1 · 조인 쓰는 두 방식
+    layout: comic
+    columns: 2
+    title: "*같은 결과*, *쓰는 방식*만 달라요 — 4컷"
+    subtitle: 🐣과 선배 🦊 (가상의 장면)
+    panels:
+    - color: amber
+      scene: 📜 ❓
+      bubbles:
+      - {who: 🐣, side: left, text: '옛 코드엔 *FROM A, B WHERE*가 있어요. 이것도 조인이에요?'}
+      caption: 옛 코드
+    - color: cyan
+      scene: 🔗 ⚖️
+      bubbles:
+      - {who: 🦊, side: right, text: '맞아. *JOIN … ON*과 *결과가 같아.* 직접 비교해 봤지.'}
+      caption: 비교
+    - color: red
+      scene: ⚠️ 3️⃣0️⃣
+      bubbles:
+      - {who: 🦊, side: right, text: '대신 *WHERE를 빼먹으면* 30행이 쏟아져 나와.'}
+      caption: 함정
+    - color: emerald
+      scene: ✅ 📖
+      bubbles:
+      - {who: 🐣, side: left, text: '그래서 *조인 조건은 ON*에 따로 쓰는군요!'}
+      caption: 정리
+
+  - file: p04-1-compare-styles.png
+    kicker: 04-1 · 두 방식 나란히
+    layout: compare
+    title: "*JOIN ON*과 *FROM A, B WHERE*"
+    subtitle: 같은 데이터로 실행해 결과가 같음을 확인했습니다 (SQLite 3.55.0)
+    left:
+      title: "ANSI: JOIN … ON"
+      items: ["조인 조건은 *ON*, 거르기는 *WHERE*", "조건을 빼먹으면 *문법상 눈에 띔*", "OUTER JOIN을 *같은 모양*으로 씀"]
+    right:
+      title: "예전: FROM A, B WHERE"
+      items: ["조인 조건과 거르기가 *WHERE에 섞임*", "WHERE를 빼먹으면 *모든 조합(30행)*", "옛 코드·옛 책에서 *자주 만남*"]
+
+  - file: p04-2-comic-plus.png
+    kicker: 04-2 · 오라클 (+)
+    layout: comic
+    columns: 2
+    title: "*(+)* 는 *오라클의 옛 외부 조인* — 4컷"
+    subtitle: 🐣과 선배 🦊 (가상의 장면)
+    panels:
+    - color: amber
+      scene: ➕ ❓
+      bubbles:
+      - {who: 🐣, side: left, text: '옛 오라클 코드에 *(+)* 가 있어요. 뭐예요?'}
+      caption: 낯선 기호
+    - color: cyan
+      scene: ⬅️ 🔗
+      bubbles:
+      - {who: 🦊, side: right, text: '*LEFT JOIN* 같은 외부 조인을 *WHERE에 쓰던* 오라클 방식이야.'}
+      caption: 정체
+    - color: red
+      scene: 🚫 ⚠️
+      bubbles:
+      - {who: 🦊, side: right, text: '규칙이 까다롭고 *빠뜨려도 경고가 없어.* 오라클도 *FROM절 방식*을 권해.'}
+      caption: 주의
+    - color: emerald
+      scene: 🔄 ✅
+      bubbles:
+      - {who: 🐣, side: left, text: '새로 쓸 땐 *LEFT JOIN*, 읽을 땐 *(+)* 를 해석하면 되겠네요!'}
+      caption: 정리
+
+  - file: p04-2-compare-plus.png
+    kicker: 04-2 · 오라클 (+) 와 ANSI LEFT JOIN
+    layout: compare
+    title: "(+) 는 *어느 쪽에* 붙이느냐가 핵심"
+    subtitle: 오라클 공식 문서 기준, 이 컨테이너에서는 직접 실행하지 못함
+    left:
+      title: "오라클 (+) 방식"
+      items: ["WHERE o.customer_id = c.customer_id *(+)*", "*짝이 없어도 남길 쪽의 반대편 표* 열에 (+)", "빠뜨리면 *경고 없이 INNER처럼* 동작"]
+    right:
+      title: "ANSI LEFT JOIN"
+      items: ["FROM orders o *LEFT JOIN* customers c ON …", "*왼쪽 표(orders)*의 행을 모두 남김", "SQLite 3.55.0에서 *직접 실행*해 6행 확인"]
+
+  - file: p04-3-comic-choose.png
+    kicker: 04-3 · 어느 쪽을 쓸까
+    layout: comic
+    columns: 2
+    title: "*새 코드는 ANSI*, 옛 코드는 *읽을 줄만* — 4컷"
+    subtitle: 🐣과 선배 🦊 (가상의 장면)
+    panels:
+    - color: amber
+      scene: 🤷 ❓
+      bubbles:
+      - {who: 🐣, side: left, text: '그럼 *예전 방식은 틀린 건가요*?'}
+      caption: 질문
+    - color: cyan
+      scene: ⚖️ ✅
+      bubbles:
+      - {who: 🦊, side: right, text: '틀리진 않아. 결과는 *같아.* 다만 *실수하기 쉬워.*'}
+      caption: 판단
+    - color: emerald
+      scene: 🆕 📖
+      bubbles:
+      - {who: 🦊, side: right, text: '새로 쓰는 건 *ANSI*, 팀 규칙이 있으면 *규칙*을 따라.'}
+      caption: 기준
+    - color: purple
+      scene: 🔎 📜
+      bubbles:
+      - {who: 🐣, side: left, text: '옛 코드는 *읽고 바꿀 수 있게* 연습할게요!'}
+      caption: 연습
+
+  - file: p04-3-cards-choose.png
+    kicker: 04-3 · 고르는 기준
+    layout: cards
+    columns: 2
+    title: "*읽기 쉬움*과 *실수 방지*로 골라요"
+    subtitle: 어느 쪽이 옳다기보다 기준이 있습니다
+    cards:
+      - { icon: "📖", title: 읽기 쉬움, desc: "*조인 조건*과 *거르는 조건*이\n자리가 나뉨", ex: "ANSI: ON / WHERE", color: cyan }
+      - { icon: "🛡️", title: 실수 방지, desc: "조건 누락이\n*문법상 드러남*", ex: "ON 없이 쓰면 이상함", color: emerald }
+      - { icon: "🏢", title: 팀 규칙, desc: "*이미 쓰는 방식*과\n맞추기", ex: "코드 스타일 문서 확인", color: amber }
+      - { icon: "📜", title: 옛 코드, desc: "*읽을 줄은* 알아야\n고칠 수 있음", ex: "04-4에서 바꾸는 연습", color: purple }
+
+  - file: p04-4-comic-convert.png
+    kicker: 04-4 · 예전 코드를 ANSI로
+    layout: comic
+    columns: 2
+    title: "*조건을 나눠* 옮기면 돼요 — 4컷"
+    subtitle: 🐣과 선배 🦊 (가상의 장면)
+    panels:
+    - color: amber
+      scene: 📜 ➡️
+      bubbles:
+      - {who: 🐣, side: left, text: '옛 쿼리를 ANSI로 *어떻게 바꿔요*?'}
+      caption: 목표
+    - color: cyan
+      scene: ✂️ 🔗
+      bubbles:
+      - {who: 🦊, side: right, text: 'WHERE에서 *표를 잇는 조건*만 떼어 *ON*으로 옮겨.'}
+      caption: 1단계
+    - color: emerald
+      scene: 🧮 ⚖️
+      bubbles:
+      - {who: 🦊, side: right, text: '바꾼 뒤 *행 수와 결과*가 같은지 *꼭 비교*해.'}
+      caption: 2단계
+    - color: purple
+      scene: ✅ 🎉
+      bubbles:
+      - {who: 🐣, side: left, text: '*같음*이 나오면 성공이네요!'}
+      caption: 확인
+
+  - file: p04-4-flow-convert.png
+    kicker: 04-4 · 바꾸는 순서
+    layout: flow
+    title: "*옛 쿼리*를 *ANSI*로 바꾸는 *네 걸음*"
+    subtitle: 바꾼 뒤에는 *반드시* 결과를 비교합니다
+    steps:
+      - { icon: "1️⃣", title: 기준 표 고르기, desc: "*FROM*에 첫 표만\n남기기", color: amber, ex: "FROM orders o" }
+      - { icon: "2️⃣", title: JOIN과 ON, desc: "*표를 잇는 조건*을\nON으로", color: cyan, ex: "JOIN … ON …" }
+      - { icon: "3️⃣", title: 거르는 조건, desc: "나머지는\n*WHERE에 그대로*", color: emerald, ex: "WHERE status = …" }
+      - { icon: "4️⃣", title: 결과 비교, desc: "*행 수와 값*이\n같은지 확인", color: purple, ex: "04_compare.py" }

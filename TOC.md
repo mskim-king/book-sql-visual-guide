@@ -19,3 +19,8 @@
   - [03-4. CROSS JOIN과 SELF JOIN: 언제 쓰나](pages/03-4-cross-self.md)
   - [03-5. 조인 결과가 이상할 때: 늘어남·누락·NULL](pages/03-5-trouble.md)
   - [03-6. 여러 표 조인하기: 순서 잡기](pages/03-6-multi.md)
+- [04. ANSI 방식과 예전 방식 비교](pages/04-ansi.md)
+  - [04-1. 같은 결과를 두 가지로: JOIN ON 과 FROM A, B WHERE](pages/04-1-compare.md)
+  - [04-2. 오라클 (+) 외부 조인과 ANSI LEFT JOIN](pages/04-2-oracle-plus.md)
+  - [04-3. 어느 쪽을 쓸까: 읽기 쉬움과 실수 방지](pages/04-3-choose.md)
+  - [04-4. 예전 코드를 ANSI 로 바꾸는 연습](pages/04-4-convert.md)
