@@ -699,8 +699,8 @@ diagrams:
       - { icon: "🔍", title: 이유 찾기, desc: "*늘면 1:N*\n*줄면 짝 없음*", color: emerald, ex: "01-2 관계" }
       - { icon: "🛠️", title: 고치기, desc: "*LEFT JOIN*·\n*고유 개수*로", color: purple, ex: "DISTINCT 주의" }
 
-  - file: p03-3-comic-multi.png
-    kicker: 03-3 · 여러 표 조인
+  - file: p03-6-comic-multi.png
+    kicker: 03-6 · 여러 표 조인
     layout: comic
     columns: 2
     title: "*네 표*를 *한 줄씩* 이어요 — 4컷"
@@ -727,8 +727,8 @@ diagrams:
       - {who: 🐣, side: left, text: '주문별 *금액 합계*도 구했어요!'}
       caption: 집계
 
-  - file: p03-3-flow-steps.png
-    kicker: 03-3 · 행 수가 바뀌는 자리
+  - file: p03-6-flow-steps.png
+    kicker: 03-6 · 행 수가 바뀌는 자리
     layout: flow
     title: "표를 더할 때마다 *행 수*를 봐요"
     subtitle: 실제 실행한 행 수 (SQLite 3.55.0)
