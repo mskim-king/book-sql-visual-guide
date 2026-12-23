@@ -1,0 +1,151 @@
+# 「그림으로 배우는 SQL」 구조 정의 — 이 파일을 고치고 python generate.py 실행
+# 번호 규칙: 위키독스 번호는 '장-순번'(예: 03-2)입니다.
+# 책 제목은 가제. 위키독스 책 등록 전이라 URL 없음. 시리즈 편입 여부는 미정이라 series 블록 없음.
+book:
+  title: "그림으로 배우는 SQL"
+  subtitle: "조인부터 빠른 쿼리, 오라클까지"
+  author: 저자명
+  audience: SQL을 처음 배우거나 업무에서 오라클 등 DB 조회를 해야 하는 직장인과 비개발자
+  description: >
+    SQL을 외우지 않고 그림으로 이해하는 책입니다. 데이터가 어떻게 나뉘어 있는지(키와 관계)부터 시작해
+    조인을 벤다이어그램과 행 연결 그림으로 익히고, ANSI 방식과 오라클 예전 방식을 나란히 비교합니다.
+    성능 좋은 쿼리를 만드는 기본기와 주의사항, 오라클 소개, AI와 함께 SQL을 쓰는 법과 NoSQL 맛보기까지 담았습니다.
+    예제는 직접 실행한 결과만 싣고, 실행하지 못한 제품별 내용은 그렇게 표시합니다.
+  review_days: 90          # 제품 버전·문법이 바뀔 수 있어 분기마다 확인
+  show_drafts: false
+
+chapters:
+  - id: "00"
+    slug: intro
+    title: 시작하기 전에
+    summary: 이 책의 약속과 읽는 순서, 설치 없이 해 보는 연습 환경과 가상 데이터를 소개합니다.
+    pages:
+      - { slug: promise, title: "이 책의 약속과 읽는 순서", tags: [안내] }
+      - { slug: lab, title: "연습 환경 만들기: 설치 없이 해 보기와 가상 데이터", tags: [안내, 실습] }
+
+  - id: "01"
+    slug: data
+    title: 데이터의 특성 알기 (조인 전에 꼭)
+    summary: 표·행·열·키, 1:1·1:N·N:M 관계, NULL과 중복, 결과 한 행의 뜻을 그림으로 익힙니다.
+    pages:
+      - { slug: table, title: "표·행·열·키: 데이터가 나뉘어 있는 모습", tags: [기초] }
+      - { slug: relation, title: "관계 읽기: 1:1, 1:N, N:M", tags: [기초, 관계] }
+      - { slug: null-dup, title: "NULL과 중복: 결과가 달라지는 이유", tags: [기초] }
+      - { slug: grain, title: "한 행이 무엇을 뜻하는가: 결과의 단위", tags: [기초, 조인] }
+
+  - id: "02"
+    slug: basics
+    title: 조회 기본
+    summary: SELECT·WHERE·정렬과 조건 쓰기, 집계(GROUP BY·HAVING)를 익힙니다.
+    pages:
+      - { slug: select, title: "SELECT·WHERE·정렬", tags: [기초] }
+      - { slug: where, title: "조건 잘 쓰기: AND·OR·IN·BETWEEN·LIKE", tags: [기초] }
+      - { slug: group, title: "집계: COUNT·SUM·GROUP BY·HAVING", tags: [기초, 집계] }
+
+  - id: "03"
+    slug: join
+    title: "조인: 그림으로 이해하기"
+    summary: 벤다이어그램과 행 연결 그림으로 INNER·OUTER·CROSS·SELF 조인을 이해하고, 조인 결과가 이상할 때의 원인을 찾습니다.
+    pages:
+      - { slug: why, title: "조인이 필요한 이유: 표 두 개를 이어 붙이기", tags: [조인] }
+      - { slug: inner, title: "INNER JOIN: 벤다이어그램과 행 연결 그림", tags: [조인] }
+      - { slug: outer, title: "LEFT·RIGHT·FULL OUTER JOIN: 어느 쪽이 남는가", tags: [조인] }
+      - { slug: cross-self, title: "CROSS JOIN과 SELF JOIN: 언제 쓰나", tags: [조인] }
+      - { slug: trouble, title: "조인 결과가 이상할 때: 늘어남·누락·NULL", tags: [조인, 점검] }
+      - { slug: multi, title: "여러 표 조인하기: 순서 잡기", tags: [조인] }
+
+  - id: "04"
+    slug: ansi
+    title: ANSI 방식과 예전 방식 비교
+    summary: JOIN ... ON 과 FROM A, B WHERE 를 같은 결과로 나란히 비교하고, 오라클 (+) 외부 조인과 ANSI 를 비교합니다.
+    pages:
+      - { slug: compare, title: "같은 결과를 두 가지로: JOIN ON 과 FROM A, B WHERE", tags: [ANSI, 비교] }
+      - { slug: oracle-plus, title: "오라클 (+) 외부 조인과 ANSI LEFT JOIN", tags: [ANSI, 오라클] }
+      - { slug: choose, title: "어느 쪽을 쓸까: 읽기 쉬움과 실수 방지", tags: [ANSI] }
+      - { slug: convert, title: "예전 코드를 ANSI 로 바꾸는 연습", tags: [ANSI, 실습] }
+
+  - id: "05"
+    slug: advanced
+    title: 한 단계 위
+    summary: 서브쿼리와 IN·EXISTS, WITH(CTE), 윈도 함수, 집합 연산을 다룹니다.
+    pages:
+      - { slug: subquery, title: "서브쿼리와 IN·EXISTS", tags: [응용] }
+      - { slug: cte, title: "WITH(CTE)로 복잡한 쿼리 나누기", tags: [응용] }
+      - { slug: window, title: "윈도 함수: 순위·누적·이전 행 비교", tags: [응용] }
+      - { slug: set, title: "집합 연산: UNION·INTERSECT·MINUS·EXCEPT", tags: [응용] }
+
+  - id: "06"
+    slug: perf
+    title: 성능 좋은 쿼리 만들기
+    summary: 느린 쿼리의 원인(읽는 행 수), 인덱스, 인덱스를 못 쓰게 만드는 습관, 조인 방식, 실행 계획과 체크리스트를 익힙니다.
+    pages:
+      - { slug: why-slow, title: "느린 쿼리는 왜 느린가: 읽는 행 수가 핵심", tags: [성능] }
+      - { slug: index, title: "인덱스 한 쪽 이해: 책의 색인 비유", tags: [성능, 인덱스] }
+      - { slug: bad-habits, title: "인덱스를 못 쓰게 만드는 습관", tags: [성능, 주의] }
+      - { slug: lean, title: "필요한 컬럼과 행만: SELECT * 와 조건 먼저", tags: [성능] }
+      - { slug: join-perf, title: "조인 성능: 조인 방식 세 가지", tags: [성능, 조인] }
+      - { slug: in-exists, title: "IN·EXISTS·조인 중 무엇을 쓸까", tags: [성능] }
+      - { slug: plan, title: "실행 계획 읽기 첫걸음", tags: [성능] }
+      - { slug: paging, title: "페이징과 대량 데이터 주의", tags: [성능, 주의] }
+      - { slug: checklist, title: "성능 체크리스트 한 장", tags: [성능, 점검] }
+
+  - id: "07"
+    slug: oracle
+    title: 오라클 소개
+    summary: 오라클 DB를 처음 만났을 때 낯선 것(DUAL·빈 문자열·날짜), 전용 함수와 표준 함수, 행 번호, 실행 계획, 다른 DB와의 비교를 소개합니다.
+    pages:
+      - { slug: what, title: "오라클 DB는 어떤 제품인가: 버전 확인하는 법", tags: [오라클] }
+      - { slug: first, title: "처음 만났을 때 낯선 것: DUAL·||·빈 문자열·날짜", tags: [오라클] }
+      - { slug: functions, title: "오라클 함수와 표준 함수: NVL·DECODE 와 COALESCE·CASE", tags: [오라클, 비교] }
+      - { slug: rownum, title: "행 번호와 상위 N건: ROWNUM 과 FETCH FIRST", tags: [오라클, 비교] }
+      - { slug: tuning, title: "실행 계획·바인드 변수·통계 정보 개념", tags: [오라클, 성능] }
+      - { slug: vs, title: "다른 DB와 비교: 오라클·MySQL·PostgreSQL·SQLite", tags: [오라클, 비교] }
+
+  - id: "08"
+    slug: safe
+    title: 안전하게 쓰기
+    summary: UPDATE·DELETE 전 WHERE, 트랜잭션, 운영 DB 주의, 개인정보 컬럼 다루기를 익힙니다.
+    pages:
+      - { slug: write, title: "UPDATE·DELETE 는 WHERE 부터: 커밋과 롤백", tags: [안전] }
+      - { slug: prod, title: "운영 DB에서 지킬 것", tags: [안전] }
+      - { slug: privacy, title: "개인정보 컬럼 다루기와 마스킹 습관", tags: [안전, 개인정보] }
+
+  - id: "09"
+    slug: ai
+    title: AI와 함께 쓰는 SQL
+    summary: 말로 쿼리를 만드는 요청 틀, AI가 쓴 쿼리를 검증하는 법, AI에게 넣으면 안 되는 데이터를 정리합니다.
+    pages:
+      - { slug: ask, title: "말로 쿼리 만들기: 표 구조를 알려 주는 요청 틀", tags: [AI] }
+      - { slug: verify, title: "AI가 쓴 쿼리 검증하기", tags: [AI, 안전] }
+      - { slug: never, title: "AI에게 넣으면 안 되는 데이터", tags: [AI, 개인정보] }
+
+  - id: "10"
+    slug: cases
+    title: 실전 사례
+    summary: 매출·고객·재고 분석을 가상 데이터로 처음부터 끝까지 따라 합니다.
+    pages:
+      - { slug: sales, title: "사례 1 매출 분석", tags: [실전] }
+      - { slug: customer, title: "사례 2 고객 분석", tags: [실전] }
+      - { slug: stock, title: "사례 3 재고 점검", tags: [실전] }
+
+  - id: "11"
+    slug: nosql
+    title: SQL 밖의 데이터 저장소 (맛보기)
+    summary: 표로 담기 어려운 데이터, NoSQL 네 가지 종류, SQL과 NoSQL 고르는 기준, 같은 질문을 두 방식으로, 섞어 쓰는 현실을 개념 위주로 비교합니다.
+    pages:
+      - { slug: why, title: "표로 담기 어려운 데이터가 있습니다", tags: [NoSQL] }
+      - { slug: kinds, title: "NoSQL 네 가지 종류: 문서형·키-값·컬럼형·그래프형", tags: [NoSQL] }
+      - { slug: choose, title: "SQL과 NoSQL 고르는 기준", tags: [NoSQL, 비교] }
+      - { slug: same-question, title: "같은 질문을 두 방식으로: 고객별 주문 목록", tags: [NoSQL, 비교] }
+      - { slug: mix, title: "섞어 쓰는 현실과 개인정보 주의", tags: [NoSQL, 개인정보] }
+
+  - id: "90"
+    slug: appendix
+    title: 부록
+    summary: 다시 찾아오는 곳. 문법 한눈에, 자주 나는 오류, 조인 그림 모음, 오라클↔표준 대응표, 용어집을 모았습니다.
+    pages:
+      - { slug: syntax, title: "A. 문법 한눈에", tags: [부록] }
+      - { slug: errors, title: "B. 자주 나는 오류와 해결", tags: [부록, 오류] }
+      - { slug: join-gallery, title: "C. 조인 그림 모음", tags: [부록, 조인] }
+      - { slug: oracle-map, title: "D. 오라클↔표준 대응표", tags: [부록, 오라클] }
+      - { slug: glossary, title: "E. 용어집", tags: [부록] }

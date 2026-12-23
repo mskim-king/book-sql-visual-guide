@@ -1,0 +1,18 @@
+# 표지 설정 — 수정 후 python tools/build_cover.py
+vol: 10
+series: AI 시대 일잘러 시리즈
+title: "그림으로 배우는|*SQL*"
+title_size: 110
+primary: cyan
+secondary: amber
+icons: ["🗄️", "🔗", "⚡"]
+keywords: [조인, 벤다이어그램, 성능, 오라클, ANSI, AI와 함께]
+author: ""
+
+style: fun
+bg: "#E6F8FC"
+hook: "그림으로 보면 조인이 쉬워요!"
+hero: "🗄️"
+bubble: "표 두 개를|이어 볼까?"
+stickers: ["🔗", "⚡", "🧮", "🤖"]
+burst: "조인부터|오라클까지"
