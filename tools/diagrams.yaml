@@ -89,3 +89,219 @@ diagrams:
       - { icon: "📦", title: order_items 주문 상품, desc: "*8줄*\n*주문·상품·개수*", ex: "order_id + product_id", color: emerald }
       - { icon: "🏷️", title: products 상품, desc: "*4개*\n*이름·분류·가격*", ex: "product_id", color: purple }
     note: "*라온·마루*는 주문이 없고, *106번 주문*은 고객이 없습니다 — 03장 조인에서 씁니다"
+
+  # ───────────── 01장 데이터의 특성 알기 ─────────────
+  - file: p01-1-comic-table.png
+    kicker: 01-1 · 표·행·열·키
+    layout: comic
+    columns: 2
+    title: "*표 한 장*에는 규칙이 있어요 — 4컷"
+    subtitle: 🐣과 선배 🦊 (가상의 장면)
+    panels:
+    - color: amber
+      scene: 📋 ❓
+      bubbles:
+      - {who: 🐣, side: left, text: '엑셀이랑 *DB 표*는 뭐가 달라요?'}
+      caption: 질문
+    - color: cyan
+      scene: ➡️ ⬇️
+      bubbles:
+      - {who: 🦊, side: right, text: '*가로줄은 행, 세로줄은 열.* 엑셀이랑 비슷해.'}
+      caption: 행과 열
+    - color: emerald
+      scene: 🔑 1️⃣
+      bubbles:
+      - {who: 🦊, side: right, text: '대신 행마다 *유일한 번호(키)*가 있어야 해.'}
+      caption: 키
+    - color: purple
+      scene: 🔗 🗂️
+      bubbles:
+      - {who: 🐣, side: left, text: '그 번호로 *다른 표와 이어* 붙이는 거네요!'}
+      caption: 연결
+
+  - file: p01-1-table-anatomy.png
+    kicker: 01-1 · 표의 생김새
+    layout: table
+    title: "표는 *행*, *열*, *키*로 이루어져요"
+    subtitle: 가상의 고객 표 customers (5행 3열)
+    tables:
+      - { name: customers, sub: 고객, color: cyan, cols: [customer_id, name, city], key: [0], hl_rows: [2],
+          rows: [[1, 가온, 서울], [2, 나래, 부산], [3, 다솜, 서울], [4, 라온, 대구], [5, 마루, 부산]] }
+    legend: ["*행(row)* = 고객 한 명 (노란 줄)", "*열(column)* = 고객의 한 가지 정보", "🔑 *기본키* = 행을 하나로 가려내는 열"]
+
+  - file: p01-1-rowlink-fk.png
+    kicker: 01-1 · 표를 잇는 열
+    layout: rowlink
+    title: "*같은 번호*로 두 표가 이어져요"
+    subtitle: orders의 customer_id → customers의 customer_id
+    left: { name: orders, sub: 주문, color: amber, cols: [order_id, customer_id, status], key: [0],
+            rows: [[101, 1, 완료], [102, 1, 완료], [103, 2, 취소], [104, 3, 완료], [105, 3, 완료], [106, NULL, 완료]] }
+    right: { name: customers, sub: 고객, color: cyan, cols: [customer_id, name, city], key: [0],
+             rows: [[1, 가온, 서울], [2, 나래, 부산], [3, 다솜, 서울], [4, 라온, 대구], [5, 마루, 부산]] }
+    links: [[0, 0], [1, 0], [2, 1], [3, 2], [4, 2]]
+    caption: "빨간 줄은 *짝이 없는 행*: 106번 주문, 라온, 마루"
+
+  - file: p01-2-comic-relation.png
+    kicker: 01-2 · 관계 읽기
+    layout: comic
+    columns: 2
+    title: "*한 명에 여러 건*일 수 있어요 — 4컷"
+    subtitle: 🐣과 선배 🦊 (가상의 장면)
+    panels:
+    - color: amber
+      scene: 👤 🧾
+      bubbles:
+      - {who: 🐣, side: left, text: '고객 한 명이 *주문을 여러 번* 하면요?'}
+      caption: 질문
+    - color: cyan
+      scene: 1️⃣ ➡️ 🔢
+      bubbles:
+      - {who: 🦊, side: right, text: '그걸 *1:N 관계*라고 해. 한 명에 여러 건.'}
+      caption: 1:N
+    - color: emerald
+      scene: 🧾 ↔️ 🏷️
+      bubbles:
+      - {who: 🦊, side: right, text: '주문과 상품은 *서로 여러 개*라 *N:M*이야.'}
+      caption: N:M
+    - color: purple
+      scene: 🔗 📦
+      bubbles:
+      - {who: 🐣, side: left, text: '그래서 *가운데 연결 표*가 필요하군요!'}
+      caption: 연결 표
+
+  - file: p01-2-cards-kinds.png
+    kicker: 01-2 · 관계 세 가지
+    layout: cards
+    columns: 3
+    title: "관계는 *세 가지*로 나눠요"
+    subtitle: 어느 쪽이 *몇 개*인지 세어 보면 알 수 있어요
+    cards:
+      - { icon: "1️⃣", title: "1:1", desc: "*한 행에 한 행*\n서로 하나씩", ex: "고객 ↔ 고객 상세정보(예)", color: emerald }
+      - { icon: "🔢", title: "1:N", desc: "*한 행에 여러 행*\n여러 쪽이 N", ex: "고객 1명 : 주문 여러 건", color: cyan }
+      - { icon: "↔️", title: "N:M", desc: "*서로 여러 개*\n연결 표가 필요", ex: "주문 ↔ 상품 (order_items)", color: purple }
+    note: "*1:1 예시*는 이 책의 가상 데이터에는 없고 개념 설명용입니다"
+
+  - file: p01-2-rowlink-1n.png
+    kicker: 01-2 · 1:N 관계
+    layout: rowlink
+    title: "*고객 1명*에 *주문 여러 건* (1:N)"
+    subtitle: 가온은 2건, 나래는 1건, 다솜은 2건
+    left: { name: customers, sub: 고객, color: cyan, cols: [customer_id, name, city], key: [0],
+            rows: [[1, 가온, 서울], [2, 나래, 부산], [3, 다솜, 서울], [4, 라온, 대구], [5, 마루, 부산]] }
+    right: { name: orders, sub: 주문, color: amber, cols: [order_id, customer_id, status], key: [0],
+             rows: [[101, 1, 완료], [102, 1, 완료], [103, 2, 취소], [104, 3, 완료], [105, 3, 완료], [106, NULL, 완료]] }
+    links: [[0, 0], [0, 1], [1, 2], [2, 3], [2, 4]]
+    caption: "*왼쪽 한 행*에서 *오른쪽 여러 행*으로 선이 나가면 1:N"
+
+  - file: p01-2-rowlink-nm.png
+    kicker: 01-2 · N:M 관계
+    layout: rowlink
+    title: "*주문*과 *상품*은 서로 여러 개 (N:M)"
+    subtitle: 연결 표 order_items가 둘을 이어 줍니다 (주문 101~103만 표시)
+    left: { name: orders, sub: 주문 일부, color: amber, cols: [order_id, status], key: [0],
+            rows: [[101, 완료], [102, 완료], [103, 취소]] }
+    right: { name: products, sub: 상품, color: purple, cols: [product_id, name, category], key: [0],
+             rows: [[1, 노트, 문구], [2, 펜, 문구], [3, 머그컵, 생활], [4, 텀블러, 생활]] }
+    links: [[0, 0], [0, 1], [1, 2], [2, 0]]
+    caption: "선은 *order_items의 줄*입니다 — 101번 주문은 *2가지 상품*, 노트는 *2개 주문*에 들어 있어요"
+
+  - file: p01-3-comic-null.png
+    kicker: 01-3 · NULL과 중복
+    layout: comic
+    columns: 2
+    title: "*NULL은 0도 빈칸도* 아니에요 — 4컷"
+    subtitle: 🐣과 선배 🦊 (가상의 장면)
+    panels:
+    - color: amber
+      scene: ❓ 🧾
+      bubbles:
+      - {who: 🐣, side: left, text: '고객 번호가 *비어 있는* 주문을 찾을래요.'}
+      caption: 목표
+    - color: red
+      scene: 🟰 ∅
+      bubbles:
+      - {who: 🐣, side: left, text: '*= NULL*로 썼는데 *0행*이에요!'}
+      caption: 실패
+    - color: emerald
+      scene: ✅ ∅
+      bubbles:
+      - {who: 🦊, side: right, text: 'NULL은 *"모름"*이라 *IS NULL*로 물어야 해.'}
+      caption: IS NULL
+    - color: cyan
+      scene: 🔍 5️⃣
+      bubbles:
+      - {who: 🦊, side: right, text: '*<> 1* 조건에서도 *NULL 행은 빠져.* 개수도 달라져!'}
+      caption: 조심
+
+  - file: p01-3-compare-null.png
+    kicker: 01-3 · NULL 묻는 법
+    layout: compare
+    title: "NULL은 *= 가 아니라 IS* 로 물어요"
+    subtitle: 같은 질문, 다른 결과 (SQLite 3.55.0 실행 결과)
+    left:
+      title: "WHERE customer_id = NULL"
+      items: ["결과는 *0행*", "NULL은 *'모르는 값'*이라 *= 로 비교해도 참이 되지 않음*", "오류는 나지 않고 조용히 틀림"]
+    right:
+      title: "WHERE customer_id IS NULL"
+      items: ["결과는 *106번 주문 1행*", "NULL 전용 비교는 *IS NULL / IS NOT NULL*", "비어 있는 행을 제대로 찾음"]
+
+  - file: p01-3-table-null.png
+    kicker: 01-3 · NULL이 빠지는 자리
+    layout: table
+    title: "*<> 1* 에는 *NULL 행이 빠져요*"
+    subtitle: customer_id <> 1 로 조회하면 3행 (106번은 NULL이라 빠짐)
+    tables:
+      - { name: orders, sub: 주문, color: amber, cols: [order_id, customer_id, status], key: [0], dim_rows: [0, 1],
+          row_marks: { 5: "NULL이라 빠짐" },
+          rows: [[101, 1, 완료], [102, 1, 완료], [103, 2, 취소], [104, 3, 완료], [105, 3, 완료], [106, NULL, 완료]] }
+    legend: ["회색 = *조건에서 제외*(1번 고객)", "빨강 표시 = *NULL이라 결과에도 없음*", "남는 행 = *103, 104, 105* (3행)"]
+
+  - file: p01-4-comic-grain.png
+    kicker: 01-4 · 결과의 단위
+    layout: comic
+    columns: 2
+    title: "*한 행이 뭘 뜻하는지* 먼저 정해요 — 4컷"
+    subtitle: 🐣과 선배 🦊 (가상의 장면)
+    panels:
+    - color: amber
+      scene: 🧾 6️⃣
+      bubbles:
+      - {who: 🐣, side: left, text: '주문은 *6건*인데, 이어 붙이니 *8행*이에요!'}
+      caption: 이상한 숫자
+    - color: cyan
+      scene: 📦 ➕
+      bubbles:
+      - {who: 🦊, side: right, text: '한 주문에 *상품이 여러 줄*이면 행이 늘어.'}
+      caption: 이유
+    - color: emerald
+      scene: 1️⃣ 🎯
+      bubbles:
+      - {who: 🦊, side: right, text: '*결과 한 행이 뭘 뜻하는지* 미리 정해 둬.'}
+      caption: 단위 정하기
+    - color: purple
+      scene: ✅ 🔢
+      bubbles:
+      - {who: 🐣, side: left, text: '주문 수는 *DISTINCT*로 세면 *6*이네요!'}
+      caption: 검산
+
+  - file: p01-4-rowlink-grain.png
+    kicker: 01-4 · 이어 붙이면 행이 늘어요
+    layout: rowlink
+    title: "주문 *6건*이 *8행*이 돼요"
+    subtitle: 주문 한 건에 주문 상품이 여러 줄일 수 있어서
+    left: { name: orders, sub: 주문(6행), color: amber, cols: [order_id, status], key: [0],
+            rows: [[101, 완료], [102, 완료], [103, 취소], [104, 완료], [105, 완료], [106, 완료]] }
+    right: { name: order_items, sub: 주문 상품(8행), color: emerald, cols: [order_id, product_id, qty], key: [0, 1],
+             rows: [[101, 1, 2], [101, 2, 1], [102, 3, 1], [103, 1, 1], [104, 2, 3], [104, 4, 1], [105, 1, 5], [106, 3, 2]] }
+    links: [[0, 0], [0, 1], [1, 2], [2, 3], [3, 4], [3, 5], [4, 6], [5, 7]]
+    caption: "선이 *8개* → 이어 붙인 결과는 *8행* (주문 수는 *6*)"
+
+  - file: p01-4-flow-grain.png
+    kicker: 01-4 · 쿼리 쓰기 전 순서
+    layout: flow
+    title: "쿼리 전에 *세 가지*를 정해요"
+    subtitle: 질문 → 결과 한 행의 뜻 → 이어 붙인 뒤 행 수 확인
+    steps:
+      - { icon: "❓", title: 질문 정하기, desc: "*무엇을 알고*\n*싶은가*", color: cyan, ex: "주문별 금액" }
+      - { icon: "1️⃣", title: 한 행의 뜻, desc: "*결과 한 행이*\n*무엇인지*", color: amber, ex: "주문 한 건" }
+      - { icon: "🔢", title: 행 수 확인, desc: "*이어 붙인 뒤*\n*행 수 비교*", color: emerald, ex: "6건 → 8행?" }

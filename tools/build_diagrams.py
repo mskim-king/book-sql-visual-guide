@@ -906,6 +906,119 @@ LAYOUTS = {"flow": flow, "cards": cards, "compare": compare, "matrix": matrix,
            "hud": hud}
 
 
+# ───────────── SQL 책 전용: 표 그림(table)·행 연결 그림(rowlink) ─────────────
+TBL_CSS = """
+<style>
+.tb { display: flex; flex-wrap: wrap; gap: 28px 36px; align-items: flex-start; justify-content: center; }
+.tbx { flex: 1 1 0; min-width: 330px; }
+.tbn { font-family: 'JuaL','Jua'; font-size: 30px; color: var(--d); height: 44px; display: flex; align-items: center; gap: 10px; }
+.tbn small { font-family: 'GaeguL','Gaegu'; font-weight: 700; font-size: 22px; color: #64748B; }
+table.sq { border-collapse: separate; border-spacing: 0; width: 100%; table-layout: auto; background: #fff;
+  border: 3px solid #1E1B3A; border-radius: 14px; overflow: hidden; box-shadow: 5px 5px 0 #1E1B3A; }
+table.sq th, table.sq td { height: 54px; padding: 0 10px; font-family: 'JuaL','Jua'; font-size: 24px; text-align: left;
+  border-bottom: 2px solid #E2E8F0; white-space: nowrap; overflow: hidden; position: relative; }
+table.sq th { background: var(--m); color: #fff; font-size: 22px; border-bottom: 3px solid #1E1B3A; }
+table.sq tr:last-child td { border-bottom: 0; }
+table.sq td.k { background-color: #EEF2FF; }
+table.sq tr.hl td, table.sq tr.hl td.k { background: #FDE047aa; }
+table.sq td.hc { background: #FDE047aa; }
+table.sq tr.dim td, table.sq tr.dim td.k { color: #94A3B8; background: #F8FAFC; }
+table.sq tr.um td, table.sq tr.um td.k { background: #FEE2E2; }
+table.sq td.nl { color: #94A3B8; font-style: italic; }
+table.sq tr.mk td:last-child::after { content: attr(data-mark); position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+  font-size: 18px; background: #DC2626; color: #fff; border-radius: 8px; padding: 2px 8px; }
+.lg { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 12px 22px; justify-content: center; font-family: 'GaeguL','Gaegu'; font-weight: 700; font-size: 25px; color: #334155; }
+.lg span { background: #fff; border: 2.5px solid #1E1B3A; border-radius: 12px; padding: 4px 14px; box-shadow: 3px 3px 0 #1E1B3A; }
+.rl { position: relative; display: flex; justify-content: space-between; }
+.rl .rt { width: 400px; }
+.rl svg { position: absolute; left: 400px; top: 0; }
+.rlc { margin-top: 16px; text-align: center; font-family: 'JuaL','Jua'; font-size: 30px; color: #1E1B3A; }
+.rlc em { font-style: normal; background: linear-gradient(transparent 50%, #FDE047 50%, #FDE047 92%, transparent 92%); padding: 0 4px; }
+</style>
+"""
+
+
+def _cell(v, ci, keys, hlc):
+    cls = []
+    if v is None or str(v) == "NULL":
+        cls.append("nl")
+        txt = "NULL"
+    else:
+        txt = str(v)
+    if ci in keys:
+        cls.append("k")
+    if ci in hlc:
+        cls.append("hc")
+    return cls, esc(txt)
+
+
+def _tbl(t, rowclass=None, marks=None):
+    keys, hlc = set(t.get("key", [])), set(t.get("hl_cols", []))
+    hr, dm = set(t.get("hl_rows", [])), set(t.get("dim_rows", []))
+    rowclass = rowclass or {}
+    marks = {**{int(k): v for k, v in (t.get("row_marks") or {}).items()}, **(marks or {})}
+    th = "".join(f'<th class="{"k" if i in keys else ""}">{"🔑 " if i in keys else ""}{esc(c)}</th>' for i, c in enumerate(t["cols"]))
+    trs = []
+    for ri, row in enumerate(t["rows"]):
+        cls = []
+        if ri in hr:
+            cls.append("hl")
+        if ri in dm:
+            cls.append("dim")
+        if rowclass.get(ri):
+            cls.append(rowclass[ri])
+        if ri in marks:
+            cls.append("mk")
+        tds = []
+        for ci, v in enumerate(row):
+            c, txt = _cell(v, ci, keys, hlc)
+            attr = f' data-mark="{esc(marks[ri])}"' if ri in marks and ci == len(row) - 1 else ""
+            tds.append(f'<td class="{" ".join(c)}"{attr}>{txt}</td>')
+        trs.append(f'<tr class="{" ".join(cls)}">{"".join(tds)}</tr>')
+    return f'<table class="sq"><tr>{th}</tr>{"".join(trs)}</table>'
+
+
+def table(d, th):
+    boxes = []
+    for t in d["tables"]:
+        sub = f'<small>{esc(t["sub"])}</small>' if t.get("sub") else ""
+        boxes.append(f'<div class="tbx" style="{vars_(t.get("color"), "cyan")}"><div class="tbn">{esc(t["name"])}{sub}</div>{_tbl(t)}</div>')
+    legend = ""
+    if d.get("legend"):
+        legend = '<div class="lg">' + "".join(f"<span>{title_html(x)}</span>" for x in d["legend"]) + "</div>"
+    return TBL_CSS + f'<div class="tb">{"".join(boxes)}</div>{legend}'
+
+
+def rowlink(d, th):
+    RH, TH, GAP = 54, 44, 280
+    L, R = d["left"], d["right"]
+    links = d["links"]
+    lm = {a for a, _ in links}
+    rm = {b for _, b in links}
+    lcls = {i: "um" for i in range(len(L["rows"])) if i not in lm}
+    rcls = {i: "um" for i in range(len(R["rows"])) if i not in rm}
+    n = max(len(L["rows"]), len(R["rows"])) + 1
+    H = TH + RH * n + 6
+
+    def box(t, rc):
+        sub = f'<small>{esc(t["sub"])}</small>' if t.get("sub") else ""
+        return (f'<div class="rt" style="{vars_(t.get("color"), "cyan")}"><div class="tbn">{esc(t["name"])}{sub}</div>'
+                f'{_tbl(t, rc)}</div>')
+    d1, m1, l1 = pal(L.get("color"), "cyan")
+    lines = []
+    for a, b in links:
+        y1 = TH + RH * (a + 1) + RH / 2 + 1
+        y2 = TH + RH * (b + 1) + RH / 2 + 1
+        lines.append(f'<path d="M0 {y1} C {GAP*0.5} {y1}, {GAP*0.5} {y2}, {GAP} {y2}" stroke="{m1}" stroke-width="5" fill="none" stroke-linecap="round"/>'
+                     f'<circle cx="0" cy="{y1}" r="7" fill="{m1}"/><circle cx="{GAP}" cy="{y2}" r="7" fill="{m1}"/>')
+    svg = f'<svg width="{GAP}" height="{H}" viewBox="0 0 {GAP} {H}">{"".join(lines)}</svg>'
+    cap = f'<div class="rlc">{title_html(d["caption"])}</div>' if d.get("caption") else ""
+    return TBL_CSS + f'<div class="rl" style="min-height:{H}px">{box(L, lcls)}{svg}{box(R, rcls)}</div>{cap}'
+
+
+LAYOUTS.update({"table": table, "rowlink": rowlink})
+
+
 def title_html(t: str) -> str:
     # *강조* 표기를 그라데이션 강조로
     # 별표가 붙어 나오는 마스킹 예(010-****-5678)는 강조로 바꾸지 않음
