@@ -2156,3 +2156,144 @@ diagrams:
       bubbles:
       - {who: 🐣, side: left, text: '답은 *같고* 고치는 *수고*가 다르네요!'}
       caption: 결론
+
+  # ───────────── 90장 부록 ─────────────
+  - file: p90-1-comic-syntax.png
+    kicker: 90-1 · 문법 한눈에
+    layout: comic
+    columns: 2
+    title: "*쓰는 순서*와 *읽는 순서*가 달라요 — 4컷"
+    subtitle: 🐣과 선배 🦊 (가상의 장면)
+    panels:
+    - color: amber
+      scene: 📝 ❓
+      bubbles:
+      - {who: 🐣, side: left, text: 'SELECT를 먼저 쓰는데 *어디부터* 읽어요?'}
+      caption: 질문
+    - color: cyan
+      scene: 📋 ➡️
+      bubbles:
+      - {who: 🦊, side: right, text: '*FROM → WHERE → GROUP BY → SELECT → ORDER BY* 순으로 생각해.'}
+      caption: 순서
+    - color: red
+      scene: ⚠️ 🔍
+      bubbles:
+      - {who: 🦊, side: right, text: '*조건 위치*(ON·WHERE·HAVING)가 *결과*를 바꿔.'}
+      caption: 주의
+    - color: emerald
+      scene: 📌 ✅
+      bubbles:
+      - {who: 🐣, side: left, text: '이 *한 장*을 *옆에 두고* 쓸게요!'}
+      caption: 활용
+
+  - file: p90-2-comic-errors.png
+    kicker: 90-2 · 오류 메시지
+    layout: comic
+    columns: 2
+    title: "*메시지*는 *단서*예요 — 4컷"
+    subtitle: 🐣과 선배 🦊 (가상의 장면)
+    panels:
+    - color: red
+      scene: 🛑 😱
+      bubbles:
+      - {who: 🐣, side: left, text: '빨간 *오류*가 떴어요!'}
+      caption: 당황
+    - color: cyan
+      scene: 🔎 📋
+      bubbles:
+      - {who: 🦊, side: right, text: '*메시지의 단어*(열·표 이름)를 *그대로* 읽어 봐.'}
+      caption: 읽기
+    - color: amber
+      scene: 🧪 ⚠️
+      bubbles:
+      - {who: 🦊, side: right, text: '오류 *없이* 도는데 *결과가 이상한* 경우가 더 *위험*해.'}
+      caption: 주의
+    - color: emerald
+      scene: ✅ 📝
+      bubbles:
+      - {who: 🐣, side: left, text: '*행 수와 값*도 *확인*할게요!'}
+      caption: 습관
+
+  - file: p90-3-comic-gallery.png
+    kicker: 90-3 · 조인 그림 모음
+    layout: comic
+    columns: 2
+    title: "*한 장*으로 *남는 쪽* 고르기 — 4컷"
+    subtitle: 🐣과 선배 🦊 (가상의 장면)
+    panels:
+    - color: amber
+      scene: 🔵🔵 ❓
+      bubbles:
+      - {who: 🐣, side: left, text: '조인 종류가 *헷갈려요*.'}
+      caption: 질문
+    - color: cyan
+      scene: 🖼️ 📋
+      bubbles:
+      - {who: 🦊, side: right, text: '*어느 쪽 행이 남는지*만 그림으로 기억해.'}
+      caption: 그림
+    - color: red
+      scene: ⚠️ NULL
+      bubbles:
+      - {who: 🦊, side: right, text: '*짝 없는 쪽*은 *NULL*로 채워져.'}
+      caption: NULL
+    - color: emerald
+      scene: ✅ 🔗
+      bubbles:
+      - {who: 🐣, side: left, text: '*본문 그림*으로 *다시 찾아갈게요*!'}
+      caption: 찾기
+
+  - file: p90-4-comic-oracle.png
+    kicker: 90-4 · 오라클 대응표
+    layout: comic
+    columns: 2
+    title: "*문서*로 *확인한 것만* — 4컷"
+    subtitle: 🐣과 선배 🦊 (가상의 장면)
+    panels:
+    - color: amber
+      scene: 🗄️ ↔️ 🗃️
+      bubbles:
+      - {who: 🐣, side: left, text: '오라클 문법을 *표준*으로 바꾸려면요?'}
+      caption: 질문
+    - color: cyan
+      scene: 📖 ✅
+      bubbles:
+      - {who: 🦊, side: right, text: '*공식 문서*에서 확인한 것만 *표*에 넣었어.'}
+      caption: 근거
+    - color: red
+      scene: ❓ ⚠️
+      bubbles:
+      - {who: 🦊, side: right, text: '*확인 못 한 것*은 *단정하지 않고* 표시해.'}
+      caption: 한계
+    - color: emerald
+      scene: 🧪 ✅
+      bubbles:
+      - {who: 🐣, side: left, text: '*내 오라클*에서 *직접* 돌려 볼게요!'}
+      caption: 확인
+
+  - file: p90-5-comic-glossary.png
+    kicker: 90-5 · 용어집
+    layout: comic
+    columns: 2
+    title: "*용어*는 *한 줄*이면 돼요 — 4컷"
+    subtitle: 🐣과 선배 🦊 (가상의 장면)
+    panels:
+    - color: amber
+      scene: 📚 ❓
+      bubbles:
+      - {who: 🐣, side: left, text: '용어가 *너무 많아요*.'}
+      caption: 고민
+    - color: cyan
+      scene: 🔤 📋
+      bubbles:
+      - {who: 🦊, side: right, text: '*가나다순*으로 *한 줄씩* 모아 뒀어.'}
+      caption: 정리
+    - color: red
+      scene: 📌 🔗
+      bubbles:
+      - {who: 🦊, side: right, text: '*처음 나온 페이지*로 *돌아가* 봐.'}
+      caption: 찾기
+    - color: emerald
+      scene: 🎉 ✅
+      bubbles:
+      - {who: 🐣, side: left, text: '*끝까지* 왔어요!'}
+      caption: 완독
