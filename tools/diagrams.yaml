@@ -1391,3 +1391,243 @@ diagrams:
       - { icon: "📇", title: 인덱스, desc: "조건·조인 열에\n*있고 쓰이나*", ex: "USING INDEX", color: cyan }
       - { icon: "✂️", title: 열 가공, desc: "WHERE의 열에\n*함수·계산*이 없나", ex: "범위로 바꾸기", color: emerald }
       - { icon: "📄", title: 필요한 것만, desc: "*열과 행*을\n줄였나", ex: "SELECT * 피하기", color: purple }
+
+  # ───────────── 07장 오라클 ─────────────
+  - file: p07-1-comic-oracle.png
+    kicker: 07-1 · 오라클이란
+    layout: comic
+    columns: 2
+    title: "*오라클 SQL*도 *SQL*이에요 — 4컷"
+    subtitle: 🐣과 선배 🦊 (가상의 장면)
+    panels:
+    - color: amber
+      scene: 🏢 🗄️
+      bubbles:
+      - {who: 🐣, side: left, text: '회사에선 *오라클*을 많이 쓴대요. 완전 다른 건가요?'}
+      caption: 질문
+    - color: cyan
+      scene: 🧩 ✅
+      bubbles:
+      - {who: 🦊, side: right, text: '기본은 같아. 다만 *오라클만의 문법*이 몇 가지 있어.'}
+      caption: 차이
+    - color: red
+      scene: 📖 ⚠️
+      bubbles:
+      - {who: 🦊, side: right, text: '이 책은 오라클을 *직접 실행하지 못했어.* *공식 문서 기준*으로 적었어.'}
+      caption: 한계
+    - color: emerald
+      scene: 🔎 ✅
+      bubbles:
+      - {who: 🐣, side: left, text: '그러니 *내 환경에서 꼭 확인*해야겠네요!'}
+      caption: 확인
+
+  - file: p07-1-cards-oracle.png
+    kicker: 07-1 · 이 장을 읽는 법
+    layout: cards
+    columns: 2
+    title: "*이 장*은 이렇게 읽어요"
+    subtitle: 표시를 보고 믿을 수 있는 정도를 가늠하세요
+    cards:
+      - { icon: "▶️", title: 실행함, desc: "이 컨테이너의\n*SQLite*에서 직접 실행", ex: "결과 행을 그대로 실음", color: emerald }
+      - { icon: "📖", title: 공식 문서 기준, desc: "오라클 문서의\n*원문을 옮김*", ex: "직접 실행하지 못함", color: amber }
+      - { icon: "❓", title: 확인하지 못함, desc: "근거를 *찾지 못한*\n내용", ex: "단정하지 않음", color: red }
+      - { icon: "🧪", title: 내 환경에서, desc: "오라클에 *직접 연결해*\n결과를 확인", ex: "code/oracle_examples.sql", color: purple }
+
+  - file: p07-2-comic-first.png
+    kicker: 07-2 · 오라클에서 첫 쿼리
+    layout: comic
+    columns: 2
+    title: "*DUAL*과 *빈 문자열*이 달라요 — 4컷"
+    subtitle: 🐣과 선배 🦊 (가상의 장면)
+    panels:
+    - color: amber
+      scene: 1️⃣ ❓
+      bubbles:
+      - {who: 🐣, side: left, text: '그냥 *SELECT 1*만 쓰면 오라클에서도 되나요?'}
+      caption: 질문
+    - color: cyan
+      scene: 📋 DUAL
+      bubbles:
+      - {who: 🦊, side: right, text: '*DUAL*이라는 *한 줄짜리 표*에서 꺼내 왔어. 23부터는 *생략도 가능*하대.'}
+      caption: DUAL
+    - color: red
+      scene: 🈳 ∅
+      bubbles:
+      - {who: 🦊, side: right, text: '오라클은 *길이 0인 문자열을 NULL*로 취급한다고 문서에 있어.'}
+      caption: 빈 문자열
+    - color: emerald
+      scene: ⚖️ ✅
+      bubbles:
+      - {who: 🐣, side: left, text: '*SQLite와 달라서* 옮길 때 주의해야겠어요!'}
+      caption: 주의
+
+  - file: p07-2-compare-null.png
+    kicker: 07-2 · 빈 문자열과 NULL
+    layout: compare
+    title: "*빈 문자열*은 *NULL*일까요?"
+    subtitle: 제품마다 다릅니다 (SQLite는 직접 실행, 오라클은 공식 문서)
+    left:
+      title: "오라클 (공식 문서 기준)"
+      items: ["*길이 0인 문자 값*을 *NULL로 취급*함", "문서는 *두 값을 같게 취급하지 말라*고 권장", "직접 실행하지 못함"]
+    right:
+      title: "SQLite 3.55.0 (직접 실행)"
+      items: ["'' IS NULL 의 결과가 *0(거짓)*", "빈 문자열과 NULL은 *서로 다름*", "'a' || NULL 은 *NULL*"]
+
+  - file: p07-3-comic-func.png
+    kicker: 07-3 · 자주 쓰는 함수
+    layout: comic
+    columns: 2
+    title: "*이름만 다른 함수*가 많아요 — 4컷"
+    subtitle: 🐣과 선배 🦊 (가상의 장면)
+    panels:
+    - color: amber
+      scene: 🔤 ➡️
+      bubbles:
+      - {who: 🐣, side: left, text: 'NULL 대신 *다른 값*을 쓰려면요?'}
+      caption: 질문
+    - color: cyan
+      scene: NVL IFNULL
+      bubbles:
+      - {who: 🦊, side: right, text: '오라클은 *NVL*, SQLite는 *IFNULL·COALESCE*를 써.'}
+      caption: 이름 다름
+    - color: emerald
+      scene: 📅 🔄
+      bubbles:
+      - {who: 🦊, side: right, text: '날짜는 *TO_CHAR·TO_DATE*, 현재 시각은 *SYSDATE*야(오라클).'}
+      caption: 날짜
+    - color: purple
+      scene: 🧪 ✅
+      bubbles:
+      - {who: 🐣, side: left, text: '*문서로 확인*하고 *내 DB에서 실행*해 볼게요!'}
+      caption: 확인
+
+  - file: p07-3-cards-func.png
+    kicker: 07-3 · 함수 대응표
+    layout: cards
+    columns: 2
+    title: "*같은 일*, *제품마다 다른 이름*"
+    subtitle: 오라클은 공식 문서 기준, SQLite는 직접 실행
+    cards:
+      - { icon: "🔁", title: NULL 대체, desc: "*오라클* NVL\n*SQLite* IFNULL·COALESCE", ex: "NVL(customer_id, 0)", color: cyan }
+      - { icon: "📅", title: 날짜 → 문자, desc: "*오라클* TO_CHAR\n*SQLite* strftime", ex: "'dd-mm-yyyy'", color: amber }
+      - { icon: "🕒", title: 현재 시각, desc: "*오라클* SYSDATE\n(서버 OS 기준)", ex: "SELECT SYSDATE FROM DUAL", color: emerald }
+      - { icon: "🔀", title: 값에 따라 분기, desc: "*오라클* DECODE\n*SQLite* CASE", ex: "DECODE(status, '완료', 1, 0)", color: purple }
+
+  - file: p07-4-comic-rownum.png
+    kicker: 07-4 · 상위 N건
+    layout: comic
+    columns: 2
+    title: "*ROWNUM*의 *함정* — 4컷"
+    subtitle: 🐣과 선배 🦊 (가상의 장면)
+    panels:
+    - color: amber
+      scene: 🔝 2️⃣
+      bubbles:
+      - {who: 🐣, side: left, text: '가격 높은 *2개만* 보고 싶어요.'}
+      caption: 목표
+    - color: red
+      scene: ROWNUM ⚠️
+      bubbles:
+      - {who: 🦊, side: right, text: '*ROWNUM*만 쓰면 *정렬 전에* 번호가 붙을 수 있어. 정렬은 *서브쿼리*에서!'}
+      caption: 함정
+    - color: cyan
+      scene: 🆕 FETCH
+      bubbles:
+      - {who: 🦊, side: right, text: '문서는 *row_limiting_clause*(FETCH FIRST)가 *더 낫다*고 해.'}
+      caption: 대안
+    - color: emerald
+      scene: ✅ 📖
+      bubbles:
+      - {who: 🐣, side: left, text: '*LIMIT·ROWNUM·FETCH*가 제품마다 다르군요!'}
+      caption: 정리
+
+  - file: p07-4-compare-topn.png
+    kicker: 07-4 · 상위 N건 쓰는 법
+    layout: compare
+    title: "*상위 2건*을 *제품마다* 다르게 써요"
+    subtitle: SQLite는 직접 실행, 오라클은 공식 문서 기준
+    left:
+      title: "오라클 (문서 기준, 직접 실행 못함)"
+      items: ["*ROWNUM*: 정렬을 *서브쿼리*에 두고 바깥에서 ROWNUM 조건", "*FETCH FIRST n ROWS ONLY*: 문서가 *더 낫다*고 설명", "ROWNUM > 양수 조건은 *항상 거짓*(0행)"]
+    right:
+      title: "SQLite 3.55.0 (직접 실행)"
+      items: ["*LIMIT 2*", "ORDER BY price DESC LIMIT 2 → *텀블러·머그컵*", "OFFSET은 *LIMIT 뒤에* 씀(06-8)"]
+
+  - file: p07-5-comic-tuning.png
+    kicker: 07-5 · 오라클 튜닝 첫걸음
+    layout: comic
+    columns: 2
+    title: "*EXPLAIN PLAN*으로 계획을 봐요 — 4컷"
+    subtitle: 🐣과 선배 🦊 (가상의 장면)
+    panels:
+    - color: amber
+      scene: 🐢 ❓
+      bubbles:
+      - {who: 🐣, side: left, text: '오라클 쿼리가 느려요. 어떻게 봐요?'}
+      caption: 질문
+    - color: cyan
+      scene: 📋 EXPLAIN
+      bubbles:
+      - {who: 🦊, side: right, text: '*EXPLAIN PLAN FOR* 뒤에 쿼리를 쓰고 *DBMS_XPLAN.DISPLAY*로 봐.'}
+      caption: 계획
+    - color: emerald
+      scene: 📊 ✅
+      bubbles:
+      - {who: 🦊, side: right, text: '*통계*(DBMS_STATS)로 DB가 *데이터 모양*을 알게 해.'}
+      caption: 통계
+    - color: red
+      scene: 🚫 ⚠️
+      bubbles:
+      - {who: 🦊, side: right, text: '*운영 DB*에선 *DBA와 상의*하고 실행해.'}
+      caption: 주의
+
+  - file: p07-5-flow-plan.png
+    kicker: 07-5 · 오라클 계획 보는 순서
+    layout: flow
+    title: "*두 줄*이면 *계획*이 나와요"
+    subtitle: 오라클 공식 문서 기준 (직접 실행하지 못함)
+    steps:
+      - { icon: "📝", title: EXPLAIN PLAN FOR, desc: "*쿼리 앞*에 붙여\n계획을 만듦", ex: "EXPLAIN PLAN FOR SELECT …", color: amber }
+      - { icon: "📋", title: PLAN_TABLE, desc: "계획이 *표에 저장*됨\n(기본 PLAN_TABLE)", ex: "내 스키마", color: cyan }
+      - { icon: "🔎", title: DBMS_XPLAN, desc: "*DISPLAY*로\n계획을 보기 좋게", ex: "TABLE(DBMS_XPLAN.DISPLAY)", color: emerald }
+      - { icon: "📊", title: 통계 관리, desc: "*DBMS_STATS*로\n통계를 수집·조회", ex: "DBA와 상의", color: purple }
+
+  - file: p07-6-comic-vs.png
+    kicker: 07-6 · 오라클과 ANSI·SQLite
+    layout: comic
+    columns: 2
+    title: "*같은 점*과 *다른 점* — 4컷"
+    subtitle: 🐣과 선배 🦊 (가상의 장면)
+    panels:
+    - color: amber
+      scene: ⚖️ 🗄️
+      bubbles:
+      - {who: 🐣, side: left, text: '오라클과 *SQLite*는 얼마나 다른가요?'}
+      caption: 질문
+    - color: cyan
+      scene: 🟰 ✅
+      bubbles:
+      - {who: 🦊, side: right, text: '*SELECT·JOIN·GROUP BY* 같은 기본은 *같아.*'}
+      caption: 같은 점
+    - color: red
+      scene: 🔀 ⚠️
+      bubbles:
+      - {who: 🦊, side: right, text: '*빈 문자열, 상위 N건, 날짜, 함수 이름*은 *달라.*'}
+      caption: 다른 점
+    - color: emerald
+      scene: 📖 ✅
+      bubbles:
+      - {who: 🐣, side: left, text: '옮길 땐 *공식 문서*로 확인하고 *결과를 비교*할게요!'}
+      caption: 습관
+
+  - file: p07-6-compare-diff.png
+    kicker: 07-6 · 한눈에 비교
+    layout: compare
+    title: "*이 책이 확인한* 차이"
+    subtitle: 오라클은 공식 문서, SQLite는 직접 실행 (MySQL·PostgreSQL은 이 책에서 확인하지 못함)
+    left:
+      title: "오라클 (공식 문서 기준)"
+      items: ["*빈 문자열 = NULL* 취급", "*NVL*, *DECODE*, *SYSDATE*", "상위 N건: *ROWNUM*·*FETCH FIRST*", "*FROM DUAL*(23부터 생략 가능)"]
+    right:
+      title: "SQLite 3.55.0 (직접 실행)"
+      items: ["*빈 문자열 ≠ NULL*", "*IFNULL·COALESCE*, *CASE*", "상위 N건: *LIMIT*", "*FROM 없이* SELECT 1 가능"]
