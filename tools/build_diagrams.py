@@ -1018,6 +1018,68 @@ def rowlink(d, th):
 
 LAYOUTS.update({"table": table, "rowlink": rowlink})
 
+VENN_CSS = """
+<style>
+.vn { display: flex; flex-wrap: wrap; gap: 26px 30px; justify-content: center; }
+.vi { text-align: center; }
+.vt { font-family: 'JuaL','Jua'; font-size: 32px; color: #1E1B3A; margin-bottom: 4px; }
+.vc { font-family: 'GaeguL','Gaegu'; font-weight: 700; font-size: 25px; color: #334155; margin-top: 2px; }
+.vi svg text { font-family: 'JuaL','Jua'; }
+</style>
+"""
+
+
+def venn(d, th):
+    items = d.get("venns") or [d]
+    n = len(items)
+    W = 760 if n == 1 else 520
+    out = []
+    for k, it in enumerate(items):
+        a = pal(it.get("lcolor"), "amber")
+        b = pal(it.get("rcolor"), "cyan")
+        reg = it.get("region", "inner")
+        ca, cb, cy, r = 210, 350, 165, 120
+        lab = it.get("labels") or ["", "", ""]
+        HL = "#FACC15"
+        circA = f'<circle cx="{ca}" cy="{cy}" r="{r}"'
+        circB = f'<circle cx="{cb}" cy="{cy}" r="{r}"'
+        defs = (f'<clipPath id="cA{k}">{circA}/></clipPath>'
+                f'<mask id="mA{k}"><rect width="560" height="330" fill="#fff"/>{circB} fill="#000"/></mask>'
+                f'<mask id="mB{k}"><rect width="560" height="330" fill="#fff"/>{circA} fill="#000"/></mask>')
+        base = f'{circA} fill="{a[2]}" opacity="0.55"/>{circB} fill="{b[2]}" opacity="0.55"/>'
+        hl = {
+            "inner": f'<g clip-path="url(#cA{k})">{circB} fill="{HL}"/></g>',
+            "left_only": f'{circA} fill="{HL}" mask="url(#mA{k})"/>',
+            "right_only": f'{circB} fill="{HL}" mask="url(#mB{k})"/>',
+            "left_all": f'{circA} fill="{HL}"/>',
+            "right_all": f'{circB} fill="{HL}"/>',
+            "full": f'{circA} fill="{HL}"/>{circB} fill="{HL}"/>',
+            "none": "",
+        }[reg]
+        if reg == "full":
+            hl = f'{circA} fill="{HL}"/>{circB} fill="{HL}"/>'
+        outline = (f'{circA} fill="none" stroke="#1E1B3A" stroke-width="4"/>'
+                   f'{circB} fill="none" stroke="#1E1B3A" stroke-width="4"/>')
+        names = (f'<text x="{ca-70}" y="22" text-anchor="middle" font-size="28" fill="{a[0]}">{esc(it.get("left", ""))}</text>'
+                 f'<text x="{cb+70}" y="22" text-anchor="middle" font-size="28" fill="{b[0]}">{esc(it.get("right", ""))}</text>')
+        xs = [ca - 58, (ca + cb) / 2, cb + 58]
+        texts = []
+        for x, t in zip(xs, lab):
+            lines = str(t).split("\n")
+            for j, ln in enumerate(lines):
+                y = cy + 8 + (j - (len(lines) - 1) / 2) * 28
+                texts.append(f'<text x="{x}" y="{y}" text-anchor="middle" font-size="22" fill="#1E1B3A">{esc(ln)}</text>')
+        svg = (f'<svg width="{W}" height="{int(W*330/560)}" viewBox="0 0 560 330"><defs>{defs}</defs>'
+               f'{base}{hl}{outline}{names}{"".join(texts)}</svg>')
+        title = f'<div class="vt">{title_html(it["title"])}</div>' if (it.get("title") and d.get("venns")) else ""
+        cap = f'<div class="vc">{title_html(it["caption"])}</div>' if it.get("caption") else ""
+        out.append(f'<div class="vi">{title}{svg}{cap}</div>')
+    cap = f'<div class="rlc">{title_html(d["footer"])}</div>' if d.get("footer") else ""
+    return TBL_CSS + VENN_CSS + f'<div class="vn">{"".join(out)}</div>{cap}'
+
+
+LAYOUTS.update({"venn": venn})
+
 
 def title_html(t: str) -> str:
     # *강조* 표기를 그라데이션 강조로
