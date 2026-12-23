@@ -1,6 +1,6 @@
 # 표지 설정 — 수정 후 python tools/build_cover.py
 vol: 10
-series: AI 시대 일잘러 시리즈
+series: AI 시대 일잘러 10부작
 title: "그림으로 배우는|*SQL*"
 title_size: 110
 primary: cyan

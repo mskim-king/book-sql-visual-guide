@@ -28,6 +28,20 @@ SQL을 외우지 않고 그림으로 이해하는 책입니다. 데이터가 어
 | 11. SQL 밖의 데이터 저장소 (맛보기) | 표로 담기 어려운 데이터, NoSQL 네 가지 종류, SQL과 NoSQL 고르는 기준, 같은 질문을 두 방식으로, 섞어 쓰는 현실을 개념 위주로 비교합니다. |
 | 90. 부록 | 다시 찾아오는 곳. 문법 한눈에, 자주 나는 오류, 조인 그림 모음, 오라클↔표준 대응표, 용어집을 모았습니다. |
 
+## 「AI 시대 일잘러 10부작」 시리즈
+
+시리즈 전체 소개: [AI 시대 일잘러 10부작](https://wikidocs.net/wiki/9013/)
+
+- [AI 300% 활용법](https://wikidocs.net/book/22293)
+- [가명정보 A to Z](https://wikidocs.net/book/22299)
+- [파이썬으로 시작하는 실전 퀀트 투자](https://wikidocs.net/book/22336)
+- [LLM × 온톨로지 무엇을 해야할까?](https://wikidocs.net/book/22298)
+- [영화 속 AI 비서, 내 컴퓨터에 들이기](https://wikidocs.net/book/22536)
+- [말로 만드는 프로그램: 클로드 바이브코딩 시작 가이드](https://wikidocs.net/book/22595)
+- [깃허브 사용법 총정리: 기본 명령부터 Actions·Copilot·Codespaces까지](https://wikidocs.net/book/22610)
+- [클로드 스킬로 일 잘하기](https://wikidocs.net/book/22639)
+- [AI 에이전트에게 일 맡기기: 피클로 시작하는 안전한 첫걸음](https://wikidocs.net/book/22700)
+
 ## 저자
 
 저자명
