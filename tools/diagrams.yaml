@@ -897,3 +897,161 @@ diagrams:
       - { icon: "2️⃣", title: JOIN과 ON, desc: "*표를 잇는 조건*을\nON으로", color: cyan, ex: "JOIN … ON …" }
       - { icon: "3️⃣", title: 거르는 조건, desc: "나머지는\n*WHERE에 그대로*", color: emerald, ex: "WHERE status = …" }
       - { icon: "4️⃣", title: 결과 비교, desc: "*행 수와 값*이\n같은지 확인", color: purple, ex: "04_compare.py" }
+
+  # ───────────── 05장 한 단계 위 ─────────────
+  - file: p05-1-comic-subquery.png
+    kicker: 05-1 · 서브쿼리
+    layout: comic
+    columns: 2
+    title: "*쿼리 안의 쿼리*로 두 단계를 한 번에 — 4컷"
+    subtitle: 🐣과 선배 🦊 (가상의 장면)
+    panels:
+    - color: amber
+      scene: 💰 ❓
+      bubbles:
+      - {who: 🐣, side: left, text: '*평균보다 비싼* 상품이 뭐예요?'}
+      caption: 질문
+    - color: cyan
+      scene: 🧮 ➡️
+      bubbles:
+      - {who: 🦊, side: right, text: '평균을 *괄호 안 쿼리*로 구하고 바깥에서 비교해.'}
+      caption: 서브쿼리
+    - color: red
+      scene: ⚠️ ∅
+      bubbles:
+      - {who: 🦊, side: right, text: '*NOT IN* 안에 *NULL*이 있으면 결과가 *0행*이 돼!'}
+      caption: 함정
+    - color: emerald
+      scene: ✅ 2️⃣
+      bubbles:
+      - {who: 🐣, side: left, text: '*NOT EXISTS*로 쓰면 *라온·마루* 2행이네요!'}
+      caption: 해결
+
+  - file: p05-1-compare-notin.png
+    kicker: 05-1 · NOT IN 의 함정
+    layout: compare
+    title: "*NOT IN*에 *NULL*이 있으면 *0행*"
+    subtitle: 주문 있는 고객을 뺀 나머지 찾기 (SQLite 3.55.0 실행 결과)
+    left:
+      title: "NOT IN (SELECT customer_id FROM orders)"
+      items: ["결과 *0행*", "목록에 *NULL*(106번 주문)이 섞여 있음", "NULL과의 비교는 *참이 되지 못함*"]
+    right:
+      title: "NOT EXISTS 또는 NULL을 뺀 NOT IN"
+      items: ["결과 *2행*: 라온, 마루", "*NOT EXISTS*는 NULL에 휘둘리지 않음", "NOT IN은 *IS NOT NULL*로 NULL을 빼면 같은 결과"]
+
+  - file: p05-2-comic-cte.png
+    kicker: 05-2 · WITH(CTE)
+    layout: comic
+    columns: 2
+    title: "*이름 붙인 중간 결과*로 나눠요 — 4컷"
+    subtitle: 🐣과 선배 🦊 (가상의 장면)
+    panels:
+    - color: red
+      scene: 🍝 😵
+      bubbles:
+      - {who: 🐣, side: left, text: '서브쿼리가 *겹겹이* 쌓여서 못 읽겠어요.'}
+      caption: 엉킨 쿼리
+    - color: cyan
+      scene: 🏷️ 📦
+      bubbles:
+      - {who: 🦊, side: right, text: '*WITH 이름 AS (…)*로 *중간 결과에 이름*을 붙여.'}
+      caption: WITH
+    - color: emerald
+      scene: 1️⃣ 2️⃣
+      bubbles:
+      - {who: 🦊, side: right, text: '*위에서 아래로* 한 단계씩 읽으면 돼.'}
+      caption: 단계
+    - color: purple
+      scene: ✅ 📖
+      bubbles:
+      - {who: 🐣, side: left, text: '*단계마다 따로 실행*해 확인할 수도 있겠어요!'}
+      caption: 디버깅
+
+  - file: p05-2-flow-cte.png
+    kicker: 05-2 · CTE 읽는 순서
+    layout: flow
+    title: "*위에서 아래로* 한 단계씩 읽어요"
+    subtitle: 주문금액 → 고객합계 → 최종 SELECT
+    steps:
+      - { icon: "📦", title: WITH 주문금액, desc: "*주문별 금액*을\n먼저 구함", color: amber, ex: "SUM(price × qty)" }
+      - { icon: "🧮", title: WITH 고객합계, desc: "*고객별 합계*로\n한 번 더 묶음", color: cyan, ex: "고객합계" }
+      - { icon: "🔎", title: 마지막 SELECT, desc: "*이름과 붙여*\n정렬해 보여 줌", color: emerald, ex: "다솜 34500" }
+
+  - file: p05-3-comic-window.png
+    kicker: 05-3 · 윈도 함수
+    layout: comic
+    columns: 2
+    title: "*행은 그대로*, *옆에 계산만* 붙여요 — 4컷"
+    subtitle: 🐣과 선배 🦊 (가상의 장면)
+    panels:
+    - color: amber
+      scene: 🏅 ❓
+      bubbles:
+      - {who: 🐣, side: left, text: '분류별 *가격 순위*를 매기고 싶은데 GROUP BY는 *행이 합쳐져요.*'}
+      caption: 고민
+    - color: cyan
+      scene: 🪟 ➕
+      bubbles:
+      - {who: 🦊, side: right, text: '*윈도 함수*는 행을 *그대로 두고* 계산 값을 *옆에* 붙여.'}
+      caption: OVER
+    - color: emerald
+      scene: 🗂️ 🏆
+      bubbles:
+      - {who: 🦊, side: right, text: '*PARTITION BY*로 묶음을 나누고 *ORDER BY*로 순서를 정해.'}
+      caption: 묶음과 순서
+    - color: purple
+      scene: ➕ 📈
+      bubbles:
+      - {who: 🐣, side: left, text: '*누적 합계*도 같은 방식이네요!'}
+      caption: 누적
+
+  - file: p05-3-table-rank.png
+    kicker: 05-3 · 분류별 순위
+    layout: table
+    title: "*PARTITION BY*로 *분류별* 순위를 매겨요"
+    subtitle: RANK() OVER (PARTITION BY category ORDER BY price DESC)
+    columns: 2
+    tables:
+      - { name: 결과, sub: 4행 — 행이 합쳐지지 않음, color: emerald, cols: [name, category, price, 순위], hl_cols: [3],
+          rows: [[노트, 문구, 3000, 1], [펜, 문구, 1500, 2], [텀블러, 생활, 15000, 1], [머그컵, 생활, 9000, 2]] }
+    legend: ["*문구*끼리, *생활*끼리 따로 순위", "행 수는 *그대로 4행*"]
+
+  - file: p05-4-comic-set.png
+    kicker: 05-4 · 집합 연산
+    layout: comic
+    columns: 2
+    title: "*결과를 위아래로 합치고 빼요* — 4컷"
+    subtitle: 🐣과 선배 🦊 (가상의 장면)
+    panels:
+    - color: amber
+      scene: 📚 ➕ 📚
+      bubbles:
+      - {who: 🐣, side: left, text: '두 쿼리 결과를 *한 목록*으로 합치려면요?'}
+      caption: 합치기
+    - color: cyan
+      scene: ⬆️ ⬇️
+      bubbles:
+      - {who: 🦊, side: right, text: '*UNION*은 중복을 없애고 *UNION ALL*은 그대로 이어 붙여.'}
+      caption: UNION
+    - color: emerald
+      scene: ✖️ ➖
+      bubbles:
+      - {who: 🦊, side: right, text: '*INTERSECT*는 공통, *EXCEPT*(오라클은 *MINUS*)는 앞에서 뒤를 뺀 것.'}
+      caption: 교집합·차집합
+    - color: purple
+      scene: 📐 ✅
+      bubbles:
+      - {who: 🐣, side: left, text: '*열 개수와 종류*를 맞춰야 하는군요!'}
+      caption: 규칙
+
+  - file: p05-4-cards-set.png
+    kicker: 05-4 · 집합 연산 네 가지
+    layout: cards
+    columns: 2
+    title: "*네 가지*를 *결과 행*으로 비교해요"
+    subtitle: customers의 customer_id(1~5)와 orders의 customer_id 기준
+    cards:
+      - { icon: "➕", title: UNION, desc: "*합치고 중복 제거*\n4행(서울·부산·대구·제주)", ex: "SELECT city … UNION SELECT '제주'", color: cyan }
+      - { icon: "📎", title: UNION ALL, desc: "*중복 그대로* 이어 붙임\n6행", ex: "중복이 남음", color: amber }
+      - { icon: "🤝", title: INTERSECT, desc: "*양쪽에 모두 있는 것*\n1, 2, 3", ex: "주문이 있는 고객", color: emerald }
+      - { icon: "➖", title: EXCEPT, desc: "*앞에만 있는 것*\n4, 5", ex: "주문이 없는 고객", color: purple }
