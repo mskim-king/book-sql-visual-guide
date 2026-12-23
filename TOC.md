@@ -8,3 +8,7 @@
   - [01-2. 관계 읽기: 1:1, 1:N, N:M](pages/01-2-relation.md)
   - [01-3. NULL과 중복: 결과가 달라지는 이유](pages/01-3-null-dup.md)
   - [01-4. 한 행이 무엇을 뜻하는가: 결과의 단위](pages/01-4-grain.md)
+- [02. 조회 기본](pages/02-basics.md)
+  - [02-1. SELECT·WHERE·정렬](pages/02-1-select.md)
+  - [02-2. 조건 잘 쓰기: AND·OR·IN·BETWEEN·LIKE](pages/02-2-where.md)
+  - [02-3. 집계: COUNT·SUM·GROUP BY·HAVING](pages/02-3-group.md)
