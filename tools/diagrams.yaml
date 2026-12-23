@@ -1991,3 +1991,168 @@ diagrams:
       - { icon: "🈳", title: 재고 0, desc: "재고 *0*인데 *팔림*", ex: "머그컵: 재고 0, 판매 3", color: red }
       - { icon: "❓", title: 기록 없음, desc: "*재고 행* 자체가 *없음*(NULL)", ex: "텀블러", color: purple }
       - { icon: "✅", title: 충분, desc: "*재고*가 *판매 수량 이상*", ex: "노트: 재고 10, 판매 8", color: emerald }
+
+  # ───────────── 11장 NoSQL 맛보기 ─────────────
+  - file: p11-1-comic-why.png
+    kicker: 11-1 · 표로 담기 어려운 데이터
+    layout: comic
+    columns: 2
+    title: "*모양이 제각각*이면 *표가 불편*해요 — 4컷"
+    subtitle: 🐣과 선배 🦊 (가상의 장면)
+    panels:
+    - color: amber
+      scene: 🧾 ❓
+      bubbles:
+      - {who: 🐣, side: left, text: '상품마다 *적는 항목*이 달라요. 표 열이 너무 많아져요.'}
+      caption: 고민
+    - color: cyan
+      scene: 📦 {}
+      bubbles:
+      - {who: 🦊, side: right, text: '그럴 땐 *한 건을 한 덩어리*로 담는 방식도 있어.'}
+      caption: 대안
+    - color: red
+      scene: ⚖️ ⚠️
+      bubbles:
+      - {who: 🦊, side: right, text: '대신 *조인*이나 *엄격한 규칙*은 *약해질* 수 있어.'}
+      caption: 대가
+    - color: emerald
+      scene: 📖 ✅
+      bubbles:
+      - {who: 🐣, side: left, text: '*맛보기*로 개념만 알아 둘게요!'}
+      caption: 정리
+
+  - file: p11-2-cards-kinds.png
+    kicker: 11-2 · NoSQL 네 가지 종류
+    layout: cards
+    columns: 2
+    title: "*NoSQL*은 *네 가지*로 나눠 불러요"
+    subtitle: 일반적인 분류입니다 (제품별 세부 기능은 이 책에서 확인하지 못함)
+    cards:
+      - { icon: "📄", title: 문서형, desc: "*JSON 같은 덩어리* 한 건씩", ex: "주문 한 건 = 문서 하나", color: cyan }
+      - { icon: "🔑", title: 키-값, desc: "*키 하나*로 *값 하나*", ex: "order:101 → 값", color: amber }
+      - { icon: "🗂️", title: 컬럼형, desc: "*열 묶음* 단위로 저장", ex: "큰 집계·기록에 쓰인다고 알려짐", color: emerald }
+      - { icon: "🕸️", title: 그래프형, desc: "*점과 선*(관계)이 중심", ex: "친구의 친구 찾기", color: purple }
+
+  - file: p11-3-comic-choose.png
+    kicker: 11-3 · 고르는 기준
+    layout: comic
+    columns: 2
+    title: "*정답*이 아니라 *용도*예요 — 4컷"
+    subtitle: 🐣과 선배 🦊 (가상의 장면)
+    panels:
+    - color: amber
+      scene: ⚖️ ❓
+      bubbles:
+      - {who: 🐣, side: left, text: 'SQL과 NoSQL 중 *뭐가 더 좋아요?*'}
+      caption: 질문
+    - color: cyan
+      scene: 🎯 📋
+      bubbles:
+      - {who: 🦊, side: right, text: '*데이터 모양*, *관계*, *일관성*이 얼마나 중요한지 봐.'}
+      caption: 기준
+    - color: red
+      scene: ⚠️ 🚫
+      bubbles:
+      - {who: 🦊, side: right, text: '*유행*만 보고 고르면 *나중에 고생*해.'}
+      caption: 주의
+    - color: emerald
+      scene: ✅ 🤝
+      bubbles:
+      - {who: 🐣, side: left, text: '*둘을 섞어* 쓰기도 하는군요!'}
+      caption: 현실
+
+  - file: p11-4-compare-same.png
+    kicker: 11-4 · 같은 질문 두 방식
+    layout: compare
+    title: "*같은 질문*, *저장 모양*이 달라요"
+    subtitle: 질문 — 주문 101번의 상품과 수량 (SQLite와 파이썬으로 직접 실행, 제품은 쓰지 않음)
+    left:
+      title: "표 방식 (SQL)"
+      items: ["*표 세 개*를 조인해 꺼냄", "고객 이름을 바꾸면 *한 곳만* 고침", "결과: *노트 2, 펜 1*"]
+    right:
+      title: "문서 방식 (JSON 덩어리)"
+      items: ["*주문 한 건*이 덩어리 하나", "고객 이름이 *문서마다 복사*되어 있으면 *모두* 고쳐야 함", "결과: *노트 2, 펜 1* (같음)"]
+
+  - file: p11-5-comic-mix.png
+    kicker: 11-5 · 섞어 쓰는 현실
+    layout: comic
+    columns: 2
+    title: "*둘 다* 쓰고 *개인정보*도 지켜요 — 4컷"
+    subtitle: 🐣과 선배 🦊 (가상의 장면)
+    panels:
+    - color: amber
+      scene: 🏢 🗄️🗃️
+      bubbles:
+      - {who: 🐣, side: left, text: '회사에서는 *SQL과 NoSQL*을 같이 쓴대요.'}
+      caption: 현실
+    - color: cyan
+      scene: 🔗 📋
+      bubbles:
+      - {who: 🦊, side: right, text: '*역할을 나눠* 쓰고 *연결*은 번호(키)로 해.'}
+      caption: 분담
+    - color: red
+      scene: 🔒 ⚠️
+      bubbles:
+      - {who: 🦊, side: right, text: '저장소가 달라도 *개인정보 주의*는 *똑같아*.'}
+      caption: 주의
+    - color: emerald
+      scene: 📚 ✅
+      bubbles:
+      - {who: 🐣, side: left, text: '제품 문법은 *공식 문서*로 확인할게요!'}
+      caption: 습관
+
+  - file: p11-2-comic-kinds.png
+    kicker: 11-2 · NoSQL 종류
+    layout: comic
+    columns: 2
+    title: "*이름만* 알아 둬요 — 4컷"
+    subtitle: 🐣과 선배 🦊 (가상의 장면)
+    panels:
+    - color: amber
+      scene: 📄 🔑
+      bubbles:
+      - {who: 🐣, side: left, text: 'NoSQL이 *한 가지*가 아니래요.'}
+      caption: 질문
+    - color: cyan
+      scene: 4️⃣ 📋
+      bubbles:
+      - {who: 🦊, side: right, text: '*문서형·키-값·컬럼형·그래프형*으로 나눠 불러.'}
+      caption: 분류
+    - color: red
+      scene: ⚠️ ❓
+      bubbles:
+      - {who: 🦊, side: right, text: '*제품마다 기능이 달라*서 *공식 문서*로 확인해야 해.'}
+      caption: 주의
+    - color: emerald
+      scene: ✅ 📖
+      bubbles:
+      - {who: 🐣, side: left, text: '*개념만* 가볍게 알아 둘게요!'}
+      caption: 정리
+
+  - file: p11-4-comic-same.png
+    kicker: 11-4 · 같은 질문 두 방식
+    layout: comic
+    columns: 2
+    title: "*같은 답*, *다른 수고* — 4컷"
+    subtitle: 🐣과 선배 🦊 (가상의 장면)
+    panels:
+    - color: amber
+      scene: 📋 101
+      bubbles:
+      - {who: 🐣, side: left, text: '주문 101번 상품을 *두 방식*으로 뽑아 볼래요.'}
+      caption: 시작
+    - color: cyan
+      scene: 🔗 🧾
+      bubbles:
+      - {who: 🦊, side: right, text: '표는 *조인*, 문서는 *덩어리에서 꺼내기*야.'}
+      caption: 방법
+    - color: red
+      scene: ✏️ ⚠️
+      bubbles:
+      - {who: 🦊, side: right, text: '고객 이름이 *문서마다 복사*돼 있으면 *전부* 고쳐야 해.'}
+      caption: 대가
+    - color: emerald
+      scene: ✅ 🟰
+      bubbles:
+      - {who: 🐣, side: left, text: '답은 *같고* 고치는 *수고*가 다르네요!'}
+      caption: 결론
