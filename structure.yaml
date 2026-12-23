@@ -18,10 +18,10 @@ chapters:
   - id: "00"
     slug: intro
     title: 시작하기 전에
-    summary: 이 책의 약속과 읽는 순서, 설치 없이 해 보는 연습 환경과 가상 데이터를 소개합니다.
+    summary: 이 책의 약속과 읽는 순서, 가장 쉬운 연습 환경(SQLite)과 책 전체에서 쓰는 가상 데이터를 소개합니다.
     pages:
       - { slug: promise, title: "이 책의 약속과 읽는 순서", tags: [안내] }
-      - { slug: lab, title: "연습 환경 만들기: 설치 없이 해 보기와 가상 데이터", tags: [안내, 실습] }
+      - { slug: lab, title: "연습 환경 만들기: SQLite와 가상 데이터", tags: [안내, 실습] }
 
   - id: "01"
     slug: data

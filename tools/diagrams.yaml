@@ -6,4 +6,86 @@ theme:
   secondary: amber
   style: fun
 
-diagrams: []
+diagrams:
+
+  # ───────────── 00장 시작하기 전에 ─────────────
+  - file: p00-1-comic-promise.png
+    kicker: 00-1 · 이 책의 약속
+    layout: comic
+    columns: 2
+    title: "*외우지 말고* 그림으로 봐요 — 4컷"
+    subtitle: 🐣과 선배 🦊 (가상의 장면)
+    panels:
+    - color: amber
+      scene: 😵 📜
+      bubbles:
+      - {who: 🐣, side: left, text: 'SQL 문법은 *외울 게 너무 많아요*.'}
+      caption: 막막
+    - color: cyan
+      scene: 🗂️ 🔗
+      bubbles:
+      - {who: 🦊, side: right, text: '*표 두 개를 이어 붙이는 그림*으로 보면 달라.'}
+      caption: 그림 먼저
+    - color: emerald
+      scene: ▶️ ✅
+      bubbles:
+      - {who: 🦊, side: right, text: '예제는 *직접 실행한 결과*만 실어.'}
+      caption: 실행한 결과
+    - color: red
+      scene: 🧪 ❓
+      bubbles:
+      - {who: 🐣, side: left, text: '실행 못 한 건 *못 했다고* 적는 거죠?'}
+      caption: 정직하게
+
+  - file: p00-1-cards-promise.png
+    kicker: 00-1 · 약속 네 가지
+    layout: cards
+    columns: 2
+    title: "이 책의 *약속 네 가지*"
+    subtitle: 처음부터 끝까지 지킵니다
+    cards:
+      - { icon: "🖼️", title: 그림 먼저, desc: "*조인·성능*을\n*그림으로 설명*", ex: "벤다이어그램, 행 연결", color: cyan }
+      - { icon: "▶️", title: 실행한 결과만, desc: "*직접 돌려 본*\n*출력만 싣기*", ex: "SQLite 3.55.0", color: emerald }
+      - { icon: "📖", title: 제품별은 확인, desc: "*오라클 등은*\n*공식 문서로*", ex: "못 돌린 건 표시", color: amber }
+      - { icon: "🛡️", title: 안전하게, desc: "*WHERE·롤백·*\n*개인정보 주의*", ex: "운영 DB 조심", color: red }
+
+  - file: p00-2-comic-lab.png
+    kicker: 00-2 · 연습 환경
+    layout: comic
+    columns: 2
+    title: "*연습용 가상 데이터*로 시작해요 — 4컷"
+    subtitle: 🐣과 선배 🦊 (가상의 장면)
+    panels:
+    - color: amber
+      scene: 🏢 ⚠️
+      bubbles:
+      - {who: 🐣, side: left, text: '회사 *진짜 DB*로 연습해도 되나요?'}
+      caption: 질문
+    - color: red
+      scene: 🛑 🔒
+      bubbles:
+      - {who: 🦊, side: right, text: '*안 돼.* 실수하면 큰일이고 개인정보도 있어.'}
+      caption: 금지
+    - color: emerald
+      scene: 🧪 🗄️
+      bubbles:
+      - {who: 🦊, side: right, text: '*가상 데이터*를 내 컴퓨터에 만들어서 해.'}
+      caption: 가상 데이터
+    - color: cyan
+      scene: ▶️ 📋
+      bubbles:
+      - {who: 🐣, side: left, text: '*명령 한 줄*로 표가 생겼어요!'}
+      caption: 실행
+
+  - file: p00-2-cards-tables.png
+    kicker: 00-2 · 연습용 표 네 개
+    layout: cards
+    columns: 2
+    title: "이 책의 *연습용 표 네 개*"
+    subtitle: 가상의 문구·생활용품 가게 (이름·금액은 모두 가상)
+    cards:
+      - { icon: "👤", title: customers 고객, desc: "*5명*\n*번호·이름·도시*", ex: "customer_id", color: cyan }
+      - { icon: "🧾", title: orders 주문, desc: "*6건*\n*고객·날짜·상태*", ex: "order_id", color: amber }
+      - { icon: "📦", title: order_items 주문 상품, desc: "*8줄*\n*주문·상품·개수*", ex: "order_id + product_id", color: emerald }
+      - { icon: "🏷️", title: products 상품, desc: "*4개*\n*이름·분류·가격*", ex: "product_id", color: purple }
+    note: "*라온·마루*는 주문이 없고, *106번 주문*은 고객이 없습니다 — 03장 조인에서 씁니다"
