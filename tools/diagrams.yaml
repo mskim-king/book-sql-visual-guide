@@ -1055,3 +1055,339 @@ diagrams:
       - { icon: "📎", title: UNION ALL, desc: "*중복 그대로* 이어 붙임\n6행", ex: "중복이 남음", color: amber }
       - { icon: "🤝", title: INTERSECT, desc: "*양쪽에 모두 있는 것*\n1, 2, 3", ex: "주문이 있는 고객", color: emerald }
       - { icon: "➖", title: EXCEPT, desc: "*앞에만 있는 것*\n4, 5", ex: "주문이 없는 고객", color: purple }
+
+  # ───────────── 06장 성능 ─────────────
+  - file: p06-1-comic-slow.png
+    kicker: 06-1 · 느린 이유
+    layout: comic
+    columns: 2
+    title: "느린 쿼리는 *많이 읽어서* 느려요 — 4컷"
+    subtitle: 🐣과 선배 🦊 (가상의 장면)
+    panels:
+    - color: red
+      scene: 🐢 ⏳
+      bubbles:
+      - {who: 🐣, side: left, text: '쿼리가 *느려요*. 서버가 약한가요?'}
+      caption: 고민
+    - color: cyan
+      scene: 📖 🔢
+      bubbles:
+      - {who: 🦊, side: right, text: '먼저 *몇 행을 읽는지* 봐. 읽는 양이 핵심이야.'}
+      caption: 읽는 행 수
+    - color: amber
+      scene: 🔍 2️⃣0️⃣
+      bubbles:
+      - {who: 🦊, side: right, text: '*SCAN*은 *전부* 훑고, *SEARCH*는 *필요한 곳만* 찾아가.'}
+      caption: 계획
+    - color: emerald
+      scene: 🧪 ✅
+      bubbles:
+      - {who: 🐣, side: left, text: '시간 말고 *실행 계획*으로 비교하는군요!'}
+      caption: 측정 습관
+
+  - file: p06-1-compare-scan.png
+    kicker: 06-1 · SCAN과 SEARCH
+    layout: compare
+    title: "*SCAN*은 전부, *SEARCH*는 필요한 곳만"
+    subtitle: orders 2만 행에서 customer_id = 7 찾기 (SQLite 3.55.0 실행 계획)
+    left:
+      title: "인덱스 없음: SCAN orders"
+      items: ["표를 *처음부터 끝까지* 훑음", "결과는 *20행*인데 읽기는 *전체*", "데이터가 늘수록 *읽을 양도 늘어남*"]
+    right:
+      title: "인덱스 있음: SEARCH … USING INDEX"
+      items: ["색인으로 *해당 위치만* 찾아감", "같은 *20행*을 돌려줌", "데이터가 늘어도 *찾는 방식은 비슷*"]
+
+  - file: p06-2-comic-index.png
+    kicker: 06-2 · 인덱스
+    layout: comic
+    columns: 2
+    title: "*책의 색인*과 같아요 — 4컷"
+    subtitle: 🐣과 선배 🦊 (가상의 장면)
+    panels:
+    - color: amber
+      scene: 📚 🔎
+      bubbles:
+      - {who: 🐣, side: left, text: '책에서 단어를 찾을 때 *처음부터 넘기지* 않잖아요.'}
+      caption: 비유
+    - color: cyan
+      scene: 📇 ➡️
+      bubbles:
+      - {who: 🦊, side: right, text: '*색인*을 보면 *쪽수*가 나오지. DB의 *인덱스*도 같아.'}
+      caption: 색인
+    - color: red
+      scene: ✍️ 🐌
+      bubbles:
+      - {who: 🦊, side: right, text: '대신 *색인도 관리*해야 해서 *쓰기*는 조금 *무거워져*.'}
+      caption: 대가
+    - color: emerald
+      scene: 🎯 ✅
+      bubbles:
+      - {who: 🐣, side: left, text: '그래서 *자주 찾는 열*에만 만드는군요!'}
+      caption: 정리
+
+  - file: p06-2-cards-index.png
+    kicker: 06-2 · 인덱스 한 쪽 이해
+    layout: cards
+    columns: 2
+    title: "*인덱스*는 *색인*이에요"
+    subtitle: 찾기는 빨라지고, 쓰기·공간은 더 듭니다
+    cards:
+      - { icon: "📇", title: 만들기, desc: "*자주 찾는 열*에\nCREATE INDEX", ex: "orders(customer_id)", color: cyan }
+      - { icon: "🔎", title: 효과, desc: "SCAN이\n*SEARCH*로 바뀜", ex: "실행 계획으로 확인", color: emerald }
+      - { icon: "✍️", title: 대가, desc: "행을 넣고 고칠 때\n*색인도 함께 갱신*", ex: "많이 만들수록 부담", color: red }
+      - { icon: "🧪", title: 확인, desc: "*만든 뒤*에도\n실제로 쓰이는지 봄", ex: "EXPLAIN QUERY PLAN", color: purple }
+
+  - file: p06-3-comic-habit.png
+    kicker: 06-3 · 인덱스를 못 쓰는 습관
+    layout: comic
+    columns: 2
+    title: "열을 *가공하면* 색인을 못 써요 — 4컷"
+    subtitle: 🐣과 선배 🦊 (가상의 장면)
+    panels:
+    - color: amber
+      scene: 📅 ✂️
+      bubbles:
+      - {who: 🐣, side: left, text: '월별로 보려고 *substr(order_date…)* 를 썼어요.'}
+      caption: 습관
+    - color: red
+      scene: 🐢 SCAN
+      bubbles:
+      - {who: 🦊, side: right, text: '열에 *함수를 씌우면* 인덱스를 *못 써서* 전체를 훑어.'}
+      caption: 결과
+    - color: cyan
+      scene: 📏 ✅
+      bubbles:
+      - {who: 🦊, side: right, text: '*범위 조건*으로 바꾸면 인덱스를 써. 같은 *1667행*이야.'}
+      caption: 해결
+    - color: emerald
+      scene: 🧪 👀
+      bubbles:
+      - {who: 🐣, side: left, text: '바꾸고 *계획과 행 수*를 같이 확인할게요!'}
+      caption: 확인
+
+  - file: p06-3-compare-habit.png
+    kicker: 06-3 · 열을 가공하지 않기
+    layout: compare
+    title: "*함수를 씌운 열*과 *범위 조건*"
+    subtitle: 같은 결과 1667행, 계획은 다름 (SQLite 3.55.0, order_date에 인덱스)
+    left:
+      title: "WHERE substr(order_date,1,7) = '2026-02'"
+      items: ["계획: *SCAN orders*", "열에 *함수를 적용*해서 색인을 못 씀", "customer_id + 0 = 7 도 *SCAN*"]
+    right:
+      title: "WHERE order_date >= '2026-02-01' AND order_date < '2026-03-01'"
+      items: ["계획: *SEARCH … USING INDEX*", "열은 *그대로 두고* 값을 범위로 바꿈", "결과는 *같은 1667행*"]
+
+  - file: p06-4-comic-lean.png
+    kicker: 06-4 · 필요한 것만
+    layout: comic
+    columns: 2
+    title: "*필요한 열*만, *조건은 먼저* — 4컷"
+    subtitle: 🐣과 선배 🦊 (가상의 장면)
+    panels:
+    - color: red
+      scene: 📦 📦 📦
+      bubbles:
+      - {who: 🐣, side: left, text: '일단 *열을 전부* 다 가져왔어요.'}
+      caption: 습관
+    - color: cyan
+      scene: 🗂️ ✂️
+      bubbles:
+      - {who: 🦊, side: right, text: '필요한 *열만* 쓰면 *덮는 인덱스*를 쓸 수도 있어.'}
+      caption: 열 줄이기
+    - color: amber
+      scene: 🎯 ⬇️
+      bubbles:
+      - {who: 🦊, side: right, text: '*WHERE*로 행을 *먼저 줄이고* 조인해.'}
+      caption: 행 줄이기
+    - color: emerald
+      scene: ✅ 🧪
+      bubbles:
+      - {who: 🐣, side: left, text: '결과 *행 수와 계획*을 함께 보면 되겠네요!'}
+      caption: 점검
+
+  - file: p06-5-comic-joinperf.png
+    kicker: 06-5 · 조인 성능
+    layout: comic
+    columns: 2
+    title: "*조인 방식*은 *DB가 골라요* — 4컷"
+    subtitle: 🐣과 선배 🦊 (가상의 장면)
+    panels:
+    - color: amber
+      scene: 🔗 ❓
+      bubbles:
+      - {who: 🐣, side: left, text: '조인이 *느린* 이유가 뭘까요?'}
+      caption: 질문
+    - color: cyan
+      scene: 🔁 🔁
+      bubbles:
+      - {who: 🦊, side: right, text: 'DB는 *조인 방식*을 *비용*으로 골라. 대표가 *세 가지*야.'}
+      caption: 방식
+    - color: emerald
+      scene: 📇 🔗
+      bubbles:
+      - {who: 🦊, side: right, text: '*조인 열에 인덱스*가 있으면 *한 행씩 찾아가기* 쉬워.'}
+      caption: 인덱스
+    - color: purple
+      scene: 🧪 📋
+      bubbles:
+      - {who: 🐣, side: left, text: '*실행 계획*에서 어떤 방식인지 봐야겠어요!'}
+      caption: 확인
+
+  - file: p06-5-cards-joinmethods.png
+    kicker: 06-5 · 조인 방식 세 가지
+    layout: cards
+    columns: 2
+    title: "조인 방식은 *세 가지*가 대표적이에요"
+    subtitle: 오라클 SQL 튜닝 가이드 기준. 어느 방식을 쓸지는 옵티마이저가 비용으로 고릅니다
+    cards:
+      - { icon: "🔁", title: Nested Loops, desc: "*작은 쪽* 행마다\n상대 표를 *찾아감*", ex: "작은 데이터, 조인 열에 인덱스", color: cyan }
+      - { icon: "🧺", title: Hash Join, desc: "작은 쪽을 *해시표*로 만들어\n큰 쪽과 맞춤", ex: "많은 데이터, 등호(=) 조인", color: amber }
+      - { icon: "↕️", title: Sort Merge, desc: "양쪽을 *정렬*해서\n*합치듯* 맞춤", ex: "조건은 공식 문서로 확인 필요", color: purple }
+      - { icon: "🧪", title: 확인법, desc: "*실행 계획*에서\n어떤 방식인지 읽음", ex: "제품마다 표시가 다름", color: emerald }
+
+  - file: p06-6-comic-inexists.png
+    kicker: 06-6 · IN·EXISTS·조인
+    layout: comic
+    columns: 2
+    title: "*같은 질문*, *세 가지 쓰는 법* — 4컷"
+    subtitle: 🐣과 선배 🦊 (가상의 장면)
+    panels:
+    - color: amber
+      scene: ❓ 3️⃣
+      bubbles:
+      - {who: 🐣, side: left, text: '취소 주문이 있는 고객을 *세 가지*로 썼어요.'}
+      caption: 세 가지
+    - color: cyan
+      scene: ⚖️ 1️⃣0️⃣0️⃣
+      bubbles:
+      - {who: 🦊, side: right, text: 'IN, EXISTS, JOIN+DISTINCT 모두 *100행*으로 *같아*.'}
+      caption: 결과 같음
+    - color: red
+      scene: 📋 ≠
+      bubbles:
+      - {who: 🦊, side: right, text: '하지만 *실행 계획*은 *서로 달라.* DB와 데이터에 따라 달라지고.'}
+      caption: 계획 다름
+    - color: emerald
+      scene: 🧪 ✅
+      bubbles:
+      - {who: 🐣, side: left, text: '그럼 *내 DB에서 계획을 봐야* 하겠어요!'}
+      caption: 직접 확인
+
+  - file: p06-7-comic-plan.png
+    kicker: 06-7 · 실행 계획
+    layout: comic
+    columns: 2
+    title: "*계획*은 *DB의 작업 순서*예요 — 4컷"
+    subtitle: 🐣과 선배 🦊 (가상의 장면)
+    panels:
+    - color: amber
+      scene: 📋 ❓
+      bubbles:
+      - {who: 🐣, side: left, text: '실행 계획이 *외계어* 같아요.'}
+      caption: 막막
+    - color: cyan
+      scene: 🔎 SCAN
+      bubbles:
+      - {who: 🦊, side: right, text: '먼저 *SCAN*인지 *SEARCH*인지만 봐.'}
+      caption: 1단계
+    - color: emerald
+      scene: 📇 🔗
+      bubbles:
+      - {who: 🦊, side: right, text: '그다음 *어떤 인덱스*를 쓰는지, *조인 순서*는 어떤지.'}
+      caption: 2단계
+    - color: purple
+      scene: 🧪 ✅
+      bubbles:
+      - {who: 🐣, side: left, text: '*행 수와 계획*을 같이 적어 둘게요!'}
+      caption: 기록
+
+  - file: p06-7-flow-plan.png
+    kicker: 06-7 · 실행 계획 읽는 순서
+    layout: flow
+    title: "*세 가지*만 보면 *첫걸음*은 끝"
+    subtitle: SQLite의 EXPLAIN QUERY PLAN 기준. 다른 제품은 표시가 다릅니다
+    steps:
+      - { icon: "🔎", title: SCAN or SEARCH, desc: "*전부 훑나*\n*찾아가나*", color: amber, ex: "SCAN orders" }
+      - { icon: "📇", title: 인덱스 이름, desc: "*어떤 인덱스*를\n쓰는가", color: cyan, ex: "USING INDEX idx_…" }
+      - { icon: "🔗", title: 조인 순서, desc: "*어느 표*를 먼저\n읽는가", color: emerald, ex: "SCAN c → SEARCH o" }
+      - { icon: "🧮", title: 정렬·임시, desc: "*TEMP B-TREE*가\n나오는가", color: purple, ex: "USE TEMP B-TREE" }
+
+  - file: p06-8-comic-paging.png
+    kicker: 06-8 · 페이징
+    layout: comic
+    columns: 2
+    title: "*OFFSET*은 *건너뛴 만큼* 일해요 — 4컷"
+    subtitle: 🐣과 선배 🦊 (가상의 장면)
+    panels:
+    - color: amber
+      scene: 📄 ➡️
+      bubbles:
+      - {who: 🐣, side: left, text: '게시판처럼 *페이지 나눠* 보여 주고 싶어요.'}
+      caption: 페이징
+    - color: red
+      scene: ⏭️ 🐌
+      bubbles:
+      - {who: 🦊, side: right, text: '*OFFSET 19990*이면 *앞 행을 읽고 버려*야 할 수 있어.'}
+      caption: OFFSET
+    - color: cyan
+      scene: 🔖 ✅
+      bubbles:
+      - {who: 🦊, side: right, text: '*마지막 본 번호* 뒤부터 가져오면 *바로 찾아가.*'}
+      caption: 대안
+    - color: emerald
+      scene: 🧪 👀
+      bubbles:
+      - {who: 🐣, side: left, text: '*SEARCH*로 바뀌는 걸 계획으로 봤어요!'}
+      caption: 확인
+
+  - file: p06-8-compare-paging.png
+    kicker: 06-8 · 페이징 두 가지
+    layout: compare
+    title: "*OFFSET*과 *마지막 본 번호* 방식"
+    subtitle: orders 2만 행, 마지막 10행 가져오기 (SQLite 3.55.0 실행 계획)
+    left:
+      title: "ORDER BY order_id LIMIT 10 OFFSET 19990"
+      items: ["계획: *SCAN orders*", "*앞의 19990행을 건너뛰어야* 함", "페이지 번호로 *이동*하기 쉬움"]
+    right:
+      title: "WHERE order_id > 19990 ORDER BY order_id LIMIT 10"
+      items: ["계획: *SEARCH … (rowid>?)*", "*마지막 번호 뒤*부터 바로 읽음", "*이전·다음*만 되고 임의 이동은 불편"]
+
+  - file: p06-9-comic-checklist.png
+    kicker: 06-9 · 체크리스트
+    layout: comic
+    columns: 2
+    title: "*한 장*으로 점검해요 — 4컷"
+    subtitle: 🐣과 선배 🦊 (가상의 장면)
+    panels:
+    - color: amber
+      scene: 📋 ✔️
+      bubbles:
+      - {who: 🐣, side: left, text: '쿼리가 느릴 때 *뭐부터* 보면 되죠?'}
+      caption: 시작
+    - color: cyan
+      scene: 1️⃣ 2️⃣ 3️⃣
+      bubbles:
+      - {who: 🦊, side: right, text: '*읽는 행 수*, *인덱스*, *열 가공* 순서로 점검해.'}
+      caption: 순서
+    - color: red
+      scene: 🚫 ⚠️
+      bubbles:
+      - {who: 🦊, side: right, text: '*운영 DB*에서 *함부로* 실험하지 마. 복사본에서 해.'}
+      caption: 주의
+    - color: emerald
+      scene: ✅ 🧪
+      bubbles:
+      - {who: 🐣, side: left, text: '*계획을 적어 두고* 바꾸기 전후를 비교할게요!'}
+      caption: 기록
+
+  - file: p06-9-cards-checklist.png
+    kicker: 06-9 · 성능 체크리스트
+    layout: cards
+    columns: 2
+    title: "*네 가지*를 먼저 점검해요"
+    subtitle: 시간이 아니라 읽는 행 수와 실행 계획으로 확인합니다
+    cards:
+      - { icon: "🔢", title: 읽는 행 수, desc: "*SCAN*인가\n*SEARCH*인가", ex: "실행 계획 첫 줄", color: amber }
+      - { icon: "📇", title: 인덱스, desc: "조건·조인 열에\n*있고 쓰이나*", ex: "USING INDEX", color: cyan }
+      - { icon: "✂️", title: 열 가공, desc: "WHERE의 열에\n*함수·계산*이 없나", ex: "범위로 바꾸기", color: emerald }
+      - { icon: "📄", title: 필요한 것만, desc: "*열과 행*을\n줄였나", ex: "SELECT * 피하기", color: purple }
