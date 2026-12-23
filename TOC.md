@@ -54,3 +54,7 @@
   - [09-1. 말로 쿼리 만들기: 표 구조를 알려 주는 요청 틀](pages/09-1-ask.md)
   - [09-2. AI가 쓴 쿼리 검증하기](pages/09-2-verify.md)
   - [09-3. AI에게 넣으면 안 되는 데이터](pages/09-3-never.md)
+- [10. 실전 사례](pages/10-cases.md)
+  - [10-1. 사례 1 매출 분석](pages/10-1-sales.md)
+  - [10-2. 사례 2 고객 분석](pages/10-2-customer.md)
+  - [10-3. 사례 3 재고 점검](pages/10-3-stock.md)

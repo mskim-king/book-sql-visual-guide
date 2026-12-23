@@ -699,8 +699,8 @@ diagrams:
       - { icon: "🔍", title: 이유 찾기, desc: "*늘면 1:N*\n*줄면 짝 없음*", color: emerald, ex: "01-2 관계" }
       - { icon: "🛠️", title: 고치기, desc: "*LEFT JOIN*·\n*고유 개수*로", color: purple, ex: "DISTINCT 주의" }
 
-  - file: p03-6-comic-multi.png
-    kicker: 03-6 · 여러 표 조인
+  - file: p03-3-comic-multi.png
+    kicker: 03-3 · 여러 표 조인
     layout: comic
     columns: 2
     title: "*네 표*를 *한 줄씩* 이어요 — 4컷"
@@ -727,8 +727,8 @@ diagrams:
       - {who: 🐣, side: left, text: '주문별 *금액 합계*도 구했어요!'}
       caption: 집계
 
-  - file: p03-6-flow-steps.png
-    kicker: 03-6 · 행 수가 바뀌는 자리
+  - file: p03-3-flow-steps.png
+    kicker: 03-3 · 행 수가 바뀌는 자리
     layout: flow
     title: "표를 더할 때마다 *행 수*를 봐요"
     subtitle: 실제 실행한 행 수 (SQLite 3.55.0)
@@ -1871,3 +1871,123 @@ diagrams:
     right:
       title: "넣으면 안 되는 것"
       items: ["*비밀번호·토큰·접속 주소*", "*실제 개인정보*(이름·전화·주민번호)", "*운영 데이터* 덩어리와 회사 기밀"]
+
+  # ───────────── 10장 실전 사례 ─────────────
+  - file: p10-1-comic-sales.png
+    kicker: 10-1 · 매출 분석
+    layout: comic
+    columns: 2
+    title: "*검산*하면 *안심*돼요 — 4컷"
+    subtitle: 🐣과 선배 🦊 (가상의 장면)
+    panels:
+    - color: amber
+      scene: 📊 ❓
+      bubbles:
+      - {who: 🐣, side: left, text: '월별 매출을 뽑았는데 *맞는지* 모르겠어요.'}
+      caption: 불안
+    - color: cyan
+      scene: 🧮 ✅
+      bubbles:
+      - {who: 🦊, side: right, text: '*다른 방법*으로 *총합*을 구해 비교해 봐.'}
+      caption: 검산
+    - color: red
+      scene: ❌ 🚫
+      bubbles:
+      - {who: 🦊, side: right, text: '*취소 주문*을 *빼는 조건*을 빠뜨리지 마.'}
+      caption: 조건
+    - color: emerald
+      scene: 💯 ✅
+      bubbles:
+      - {who: 🐣, side: left, text: '*월별 합*과 *총합*이 같네요!'}
+      caption: 일치
+
+  - file: p10-1-flow-sales.png
+    kicker: 10-1 · 매출 쿼리 만드는 순서
+    layout: flow
+    title: "*한 줄*씩 쌓아 *검산*해요"
+    subtitle: 가상 데이터, SQLite 3.55.0 실행
+    steps:
+      - { icon: "1️⃣", title: 주문 금액, desc: "*주문 줄*에 *가격*을 붙여\n금액 계산", color: amber, ex: "가격 × 수량" }
+      - { icon: "2️⃣", title: 완료만, desc: "*취소*는\n*WHERE*로 제외", color: cyan, ex: "status = '완료'" }
+      - { icon: "3️⃣", title: 묶어 합계, desc: "*월·분류*별로\n*GROUP BY*", color: emerald, ex: "월별·분류별" }
+      - { icon: "4️⃣", title: 검산, desc: "*총합*이 같은지\n확인", color: purple, ex: "69000" }
+
+  - file: p10-2-comic-customer.png
+    kicker: 10-2 · 고객 분석
+    layout: comic
+    columns: 2
+    title: "*LEFT JOIN*으로 *0건*도 보여요 — 4컷"
+    subtitle: 🐣과 선배 🦊 (가상의 장면)
+    panels:
+    - color: amber
+      scene: 👥 ❓
+      bubbles:
+      - {who: 🐣, side: left, text: '주문 *없는 고객*이 목록에서 사라져요.'}
+      caption: 문제
+    - color: cyan
+      scene: ⬅️ 🔗
+      bubbles:
+      - {who: 🦊, side: right, text: '*고객 표*를 왼쪽에 두고 *LEFT JOIN*해.'}
+      caption: 해결
+    - color: red
+      scene: ⚠️ ON
+      bubbles:
+      - {who: 🦊, side: right, text: '*완료 조건*은 *ON*에 써야 *0건 고객*이 남아.'}
+      caption: 함정
+    - color: emerald
+      scene: ✅ 0️⃣
+      bubbles:
+      - {who: 🐣, side: left, text: '*0건*도 *행으로* 나오네요!'}
+      caption: 확인
+
+  - file: p10-2-compare-customer.png
+    kicker: 10-2 · 완료 조건의 위치
+    layout: compare
+    title: "*ON*과 *WHERE*는 *결과가 달라요*"
+    subtitle: 03-3에서 본 규칙을 고객 분석에 적용 (개념 설명)
+    left:
+      title: "조건을 ON에 쓰면"
+      items: ["*고객*은 모두 남음", "완료 주문이 없으면 *주문수 0*", "*고객 5명* 모두 나옴(C1)"]
+    right:
+      title: "조건을 WHERE에 쓰면"
+      items: ["주문 없는 고객 행의 *status가 NULL*", "*NULL = '완료'*는 참이 아니라 *행이 사라짐*", "*0건 고객*이 빠질 수 있음"]
+
+  - file: p10-3-comic-stock.png
+    kicker: 10-3 · 재고 점검
+    layout: comic
+    columns: 2
+    title: "*재고 행이 없는* 상품도 봐요 — 4컷"
+    subtitle: 🐣과 선배 🦊 (가상의 장면)
+    panels:
+    - color: amber
+      scene: 📦 ❓
+      bubbles:
+      - {who: 🐣, side: left, text: '팔린 만큼 *재고*가 있는지 보고 싶어요.'}
+      caption: 목표
+    - color: cyan
+      scene: ⬅️ 📋
+      bubbles:
+      - {who: 🦊, side: right, text: '*상품*을 왼쪽에 두고 *재고*를 LEFT JOIN해.'}
+      caption: 조인
+    - color: red
+      scene: 🕳️ NULL
+      bubbles:
+      - {who: 🦊, side: right, text: '*재고 행이 없으면* NULL이야. *점검 대상*이지.'}
+      caption: NULL
+    - color: emerald
+      scene: ✅ 📝
+      bubbles:
+      - {who: 🐣, side: left, text: '*재고 부족*과 *기록 없음*을 같이 뽑을게요!'}
+      caption: 정리
+
+  - file: p10-3-cards-stock.png
+    kicker: 10-3 · 점검 대상 세 가지
+    layout: cards
+    columns: 2
+    title: "*점검 대상*은 이렇게 갈라요"
+    subtitle: 가상 재고 표 기준 (실행 결과는 본문)
+    cards:
+      - { icon: "⚠️", title: 재고 부족, desc: "*재고*가 판매 수량보다 *적음*", ex: "펜: 재고 3, 판매 4", color: amber }
+      - { icon: "🈳", title: 재고 0, desc: "재고 *0*인데 *팔림*", ex: "머그컵: 재고 0, 판매 3", color: red }
+      - { icon: "❓", title: 기록 없음, desc: "*재고 행* 자체가 *없음*(NULL)", ex: "텀블러", color: purple }
+      - { icon: "✅", title: 충분, desc: "*재고*가 *판매 수량 이상*", ex: "노트: 재고 10, 판매 8", color: emerald }
