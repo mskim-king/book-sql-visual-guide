@@ -1631,3 +1631,123 @@ diagrams:
     right:
       title: "SQLite 3.55.0 (직접 실행)"
       items: ["*빈 문자열 ≠ NULL*", "*IFNULL·COALESCE*, *CASE*", "상위 N건: *LIMIT*", "*FROM 없이* SELECT 1 가능"]
+
+  # ───────────── 08장 안전하게 쓰기 ─────────────
+  - file: p08-1-comic-write.png
+    kicker: 08-1 · UPDATE·DELETE
+    layout: comic
+    columns: 2
+    title: "*WHERE 없는* UPDATE는 *전부* 바꿔요 — 4컷"
+    subtitle: 🐣과 선배 🦊 (가상의 장면)
+    panels:
+    - color: red
+      scene: 😱 5️⃣
+      bubbles:
+      - {who: 🐣, side: left, text: 'WHERE를 빼먹고 UPDATE했더니 *5명 전부* 바뀌었어요!'}
+      caption: 사고
+    - color: cyan
+      scene: 🔍 ✅
+      bubbles:
+      - {who: 🦊, side: right, text: '바꾸기 전에 *SELECT로 대상 행*부터 확인해.'}
+      caption: 1단계
+    - color: amber
+      scene: 🔁 ↩️
+      bubbles:
+      - {who: 🦊, side: right, text: '*트랜잭션 안*에서 하고, 이상하면 *ROLLBACK*으로 되돌려.'}
+      caption: 2단계
+    - color: emerald
+      scene: 💾 ✅
+      bubbles:
+      - {who: 🐣, side: left, text: '맞는 걸 확인한 *뒤에만 COMMIT*할게요!'}
+      caption: 3단계
+
+  - file: p08-1-flow-safe.png
+    kicker: 08-1 · 안전하게 바꾸는 순서
+    layout: flow
+    title: "*확인 → 시작 → 바꾸기 → 확인 → 저장*"
+    subtitle: 연습 DB에서 실행한 순서입니다 (SQLite 3.55.0)
+    steps:
+      - { icon: "🔍", title: SELECT로 확인, desc: "*바꿀 행*이\n맞는지 먼저", color: amber, ex: "WHERE customer_id = 2" }
+      - { icon: "🚦", title: BEGIN, desc: "*트랜잭션*\n시작", color: cyan, ex: "되돌릴 수 있는 구간" }
+      - { icon: "✏️", title: UPDATE + WHERE, desc: "*바뀐 행 수*가\n예상과 같은지", color: emerald, ex: "바뀐 행 수 1" }
+      - { icon: "💾", title: COMMIT 또는 ROLLBACK, desc: "맞으면 *저장*\n이상하면 *되돌림*", color: purple, ex: "이상하면 ROLLBACK" }
+
+  - file: p08-2-comic-prod.png
+    kicker: 08-2 · 운영 DB
+    layout: comic
+    columns: 2
+    title: "*운영 DB*는 *연습장이 아니에요* — 4컷"
+    subtitle: 🐣과 선배 🦊 (가상의 장면)
+    panels:
+    - color: red
+      scene: 🏭 ⚠️
+      bubbles:
+      - {who: 🐣, side: left, text: '급해서 *운영 DB*에서 바로 UPDATE했어요.'}
+      caption: 위험
+    - color: cyan
+      scene: 🧪 📋
+      bubbles:
+      - {who: 🦊, side: right, text: '먼저 *복사본·연습 DB*에서 *같은 쿼리*를 돌려 봐.'}
+      caption: 연습
+    - color: amber
+      scene: 👥 ✅
+      bubbles:
+      - {who: 🦊, side: right, text: '*권한*과 *절차*가 있으면 *그대로* 따라. 모르면 *DBA에게 물어*.'}
+      caption: 절차
+    - color: emerald
+      scene: 📝 🔁
+      bubbles:
+      - {who: 🐣, side: left, text: '*무엇을 바꿨는지 기록*하고 *되돌릴 방법*을 먼저 정할게요!'}
+      caption: 기록
+
+  - file: p08-2-cards-prod.png
+    kicker: 08-2 · 운영 DB에서 지킬 것
+    layout: cards
+    columns: 2
+    title: "*운영 DB*에서는 *네 가지*를 지켜요"
+    subtitle: 저자가 정리한 실무 습관입니다 (회사 규칙이 있으면 그것이 먼저)
+    cards:
+      - { icon: "🧪", title: 먼저 연습, desc: "*복사본·연습 DB*에서\n같은 쿼리로 확인", ex: "결과 행 수 비교", color: cyan }
+      - { icon: "👥", title: 권한과 절차, desc: "*조회 전용*이면 충분한지\n*승인 절차*가 있는지", ex: "DBA·팀 규칙 확인", color: amber }
+      - { icon: "↩️", title: 되돌릴 방법, desc: "*실행 전*에\n되돌릴 방법 정하기", ex: "트랜잭션·백업", color: emerald }
+      - { icon: "📝", title: 기록, desc: "*누가·언제·무엇을*\n바꿨는지 남기기", ex: "쿼리와 결과 행 수", color: purple }
+
+  - file: p08-3-comic-privacy.png
+    kicker: 08-3 · 개인정보
+    layout: comic
+    columns: 2
+    title: "*필요한 열만*, *가려서* 봐요 — 4컷"
+    subtitle: 🐣과 선배 🦊 (가상의 장면)
+    panels:
+    - color: red
+      scene: 👀 📇
+      bubbles:
+      - {who: 🐣, side: left, text: '일단 *SELECT 별표*로 *전부* 봤어요. 전화번호까지요.'}
+      caption: 위험
+    - color: cyan
+      scene: ✂️ 📋
+      bubbles:
+      - {who: 🦊, side: right, text: '*필요한 열만* 가져오고, *이름·번호는 가려서* 봐.'}
+      caption: 최소 조회
+    - color: amber
+      scene: 📊 ✅
+      bubbles:
+      - {who: 🦊, side: right, text: '개인이 필요 없으면 *집계*로만 봐도 충분해.'}
+      caption: 집계
+    - color: emerald
+      scene: 📚 🔗
+      bubbles:
+      - {who: 🐣, side: left, text: '가명정보는 *시리즈 책*에서 더 배울게요!'}
+      caption: 더 보기
+
+  - file: p08-3-compare-mask.png
+    kicker: 08-3 · 가려서 보기
+    layout: compare
+    title: "*그대로* 보지 말고 *가려서* 봐요"
+    subtitle: 모두 가상의 연습 데이터입니다 (SQLite 3.55.0 실행)
+    left:
+      title: "SELECT * FROM members"
+      items: ["*이름·전화번호*가 그대로 나옴", "*필요 없는 열*까지 가져옴", "화면·파일로 *새어 나갈 위험*"]
+    right:
+      title: "필요한 열만 + 가리기"
+      items: ["이름은 *가○*, 전화는 *010-○○○○-0001*", "집계만 필요하면 *도시별 인원*으로 충분", "*개인 행을 보지 않고* 목적 달성"]

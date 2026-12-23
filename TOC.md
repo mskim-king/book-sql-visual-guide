@@ -46,3 +46,7 @@
   - [07-4. 행 번호와 상위 N건: ROWNUM 과 FETCH FIRST](pages/07-4-rownum.md)
   - [07-5. 실행 계획·바인드 변수·통계 정보 개념](pages/07-5-tuning.md)
   - [07-6. 다른 DB와 비교: 오라클·MySQL·PostgreSQL·SQLite](pages/07-6-vs.md)
+- [08. 안전하게 쓰기](pages/08-safe.md)
+  - [08-1. UPDATE·DELETE 는 WHERE 부터: 커밋과 롤백](pages/08-1-write.md)
+  - [08-2. 운영 DB에서 지킬 것](pages/08-2-prod.md)
+  - [08-3. 개인정보 컬럼 다루기와 마스킹 습관](pages/08-3-privacy.md)
