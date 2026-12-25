@@ -1390,7 +1390,7 @@ diagrams:
       - { icon: "🔢", title: 읽는 행 수, desc: "*SCAN*인가\n*SEARCH*인가", ex: "실행 계획 첫 줄", color: amber }
       - { icon: "📇", title: 인덱스, desc: "조건·조인 열에\n*있고 쓰이나*", ex: "USING INDEX", color: cyan }
       - { icon: "✂️", title: 열 가공, desc: "WHERE의 열에\n*함수·계산*이 없나", ex: "범위로 바꾸기", color: emerald }
-      - { icon: "📄", title: 필요한 것만, desc: "*열과 행*을\n줄였나", ex: "SELECT 별표 피하기", color: purple }
+      - { icon: "📄", title: 필요한 것만, desc: "*열과 행*을\n줄였나", ex: "SELECT * 피하기", color: purple }
 
   # ───────────── 07장 오라클 ─────────────
   - file: p07-1-comic-oracle.png
