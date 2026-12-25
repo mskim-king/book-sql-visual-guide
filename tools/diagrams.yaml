@@ -2297,3 +2297,179 @@ diagrams:
       bubbles:
       - {who: 🐣, side: left, text: '*끝까지* 왔어요!'}
       caption: 완독
+
+  # ───────────── 장 한눈에 보기 ─────────────
+
+  - file: p00-0-cards-map.png
+    kicker: 00 · 한눈에
+    layout: cards
+    columns: 2
+    title: "*시작하기 전에*"
+    subtitle: "안내"
+    cards:
+      - { icon: "🤝", title: "1. 약속 네 가지", desc: "*그림 먼저·실행 결과만*", ex: "안전하게", color: cyan }
+      - { icon: "🧪", title: "2. 연습 환경", desc: "*SQLite와 가상 데이터*", ex: "설치할 것 없음", color: amber }
+    note: "번호는 이 장의 쪽 순서입니다"
+
+  - file: p01-0-cards-map.png
+    kicker: 01 · 한눈에
+    layout: cards
+    columns: 2
+    title: "*데이터의 특성 알기*"
+    subtitle: "조인 전에"
+    cards:
+      - { icon: "🧱", title: "1. 표·행·열·키", desc: "*데이터가 나뉜 모습*", ex: "기본키·외래키", color: cyan }
+      - { icon: "🔗", title: "2. 관계 읽기", desc: "*1:1 · 1:N · N:M*", ex: "세 가지", color: amber }
+      - { icon: "🕳️", title: "3. NULL과 중복", desc: "*결과가 달라지는 이유*", ex: "0이 아님", color: emerald }
+      - { icon: "📏", title: "4. 한 행의 뜻", desc: "*결과의 단위*", ex: "행 = 무엇 한 개", color: violet }
+    note: "번호는 이 장의 쪽 순서입니다"
+
+  - file: p02-0-cards-map.png
+    kicker: 02 · 한눈에
+    layout: cards
+    columns: 3
+    title: "*조회 기본*"
+    subtitle: "SELECT"
+    cards:
+      - { icon: "🔍", title: "1. SELECT·WHERE", desc: "*기본 뼈대*", ex: "정렬", color: cyan }
+      - { icon: "🎛️", title: "2. 조건 쓰기", desc: "*AND·OR·IN·BETWEEN*", ex: "괄호 사용", color: amber }
+      - { icon: "🧮", title: "3. 집계", desc: "*COUNT·SUM·GROUP BY*", ex: "HAVING", color: emerald }
+    note: "번호는 이 장의 쪽 순서입니다"
+
+  - file: p03-0-cards-map.png
+    kicker: 03 · 한눈에
+    layout: cards
+    columns: 3
+    title: "*조인 그림으로*"
+    subtitle: "이해하기"
+    cards:
+      - { icon: "🧩", title: "1. 조인이 필요한 이유", desc: "*표 두 개 잇기*", ex: "같은 값 기준", color: cyan }
+      - { icon: "🤝", title: "2. INNER JOIN", desc: "*양쪽 모두 있는 것*", ex: "벤다이어그램", color: amber }
+      - { icon: "↔️", title: "3. LEFT·RIGHT·FULL", desc: "*어느 쪽을 남길까*", ex: "OUTER", color: emerald }
+      - { icon: "✖️", title: "4. CROSS·SELF", desc: "*모든 조합·자기 자신*", ex: "5×4=20행", color: violet }
+      - { icon: "🧐", title: "5. 결과가 이상할 때", desc: "*늘어남·누락·NULL*", ex: "원인 찾기", color: red }
+      - { icon: "⛓️", title: "6. 여러 표 조인", desc: "*순서 잡기*", ex: "줄줄이 붙이기", color: cyan }
+    note: "번호는 이 장의 쪽 순서입니다"
+
+  - file: p04-0-cards-map.png
+    kicker: 04 · 한눈에
+    layout: cards
+    columns: 2
+    title: "*ANSI와 예전 방식*"
+    subtitle: "비교"
+    cards:
+      - { icon: "⚖️", title: "1. 같은 결과 두 가지", desc: "*JOIN ON과 FROM A, B*", ex: "INNER는 같음", color: cyan }
+      - { icon: "➕", title: "2. 오라클 (+)", desc: "*외부 조인*", ex: "ANSI LEFT JOIN", color: amber }
+      - { icon: "✅", title: "3. 어느 쪽을 쓸까", desc: "*읽기 쉬움·실수 방지*", ex: "ANSI 기본", color: emerald }
+      - { icon: "🔄", title: "4. ANSI로 바꾸기", desc: "*연결은 ON*", ex: "거르기는 WHERE", color: violet }
+    note: "번호는 이 장의 쪽 순서입니다"
+
+  - file: p05-0-cards-map.png
+    kicker: 05 · 한눈에
+    layout: cards
+    columns: 2
+    title: "*한 단계 위*"
+    subtitle: "응용"
+    cards:
+      - { icon: "🪆", title: "1. 서브쿼리", desc: "*IN과 EXISTS*", ex: "어디에나", color: cyan }
+      - { icon: "🧱", title: "2. WITH (CTE)", desc: "*쿼리 나누기*", ex: "중간 결과 이름", color: amber }
+      - { icon: "🪟", title: "3. 윈도 함수", desc: "*순위·누적*", ex: "OVER", color: emerald }
+      - { icon: "🔣", title: "4. 집합 연산", desc: "*UNION·INTERSECT*", ex: "MINUS·EXCEPT", color: violet }
+    note: "번호는 이 장의 쪽 순서입니다"
+
+  - file: p06-0-cards-map.png
+    kicker: 06 · 한눈에
+    layout: cards
+    columns: 3
+    title: "*성능 좋은 쿼리*"
+    subtitle: "읽는 행 수"
+    cards:
+      - { icon: "🐢", title: "1. 느린 이유", desc: "*읽는 행 수*", ex: "핵심", color: cyan }
+      - { icon: "📖", title: "2. 인덱스", desc: "*책의 색인 비유*", ex: "찾기 빠름", color: amber }
+      - { icon: "🚫", title: "3. 인덱스 못 쓰는 습관", desc: "*열에 함수·계산*", ex: "SCAN", color: emerald }
+      - { icon: "🎯", title: "4. 필요한 것만", desc: "*SELECT 별표 피하기*", ex: "조건 먼저", color: violet }
+      - { icon: "🔗", title: "5. 조인 성능", desc: "*Nested·Hash·Merge*", ex: "방식 세 가지", color: red }
+      - { icon: "🥊", title: "6. IN·EXISTS·조인", desc: "*무엇을 쓸까*", ex: "결과는 같음", color: cyan }
+      - { icon: "🗺️", title: "7. 실행 계획", desc: "*EXPLAIN QUERY PLAN*", ex: "첫걸음", color: amber }
+      - { icon: "📄", title: "8. 페이징", desc: "*OFFSET 주의*", ex: "대량 데이터", color: emerald }
+      - { icon: "📋", title: "9. 체크리스트", desc: "*한 장 점검*", ex: "순서대로", color: violet }
+    note: "번호는 이 장의 쪽 순서입니다"
+
+  - file: p07-0-cards-map.png
+    kicker: 07 · 한눈에
+    layout: cards
+    columns: 3
+    title: "*오라클 소개*"
+    subtitle: "맛보기"
+    cards:
+      - { icon: "🏛️", title: "1. 오라클 DB", desc: "*버전 확인*", ex: "제품 소개", color: cyan }
+      - { icon: "🧐", title: "2. 낯선 것들", desc: "*DUAL·||·빈 문자열*", ex: "날짜", color: amber }
+      - { icon: "🔁", title: "3. 함수 대응", desc: "*NVL·DECODE*", ex: "COALESCE", color: emerald }
+      - { icon: "🔢", title: "4. 행 번호", desc: "*ROWNUM*", ex: "FETCH FIRST", color: violet }
+      - { icon: "🗺️", title: "5. 실행 계획", desc: "*바인드 변수*", ex: "통계 정보", color: red }
+      - { icon: "⚔️", title: "6. 다른 DB와 비교", desc: "*MySQL·PostgreSQL*", ex: "세부가 다름", color: cyan }
+    note: "번호는 이 장의 쪽 순서입니다"
+
+  - file: p08-0-cards-map.png
+    kicker: 08 · 한눈에
+    layout: cards
+    columns: 3
+    title: "*안전하게 쓰기*"
+    subtitle: "지키기"
+    cards:
+      - { icon: "⚠️", title: "1. UPDATE·DELETE", desc: "*WHERE부터*", ex: "커밋과 롤백", color: cyan }
+      - { icon: "🏭", title: "2. 운영 DB", desc: "*복사본에서 먼저*", ex: "행 수 확인", color: amber }
+      - { icon: "🙈", title: "3. 개인정보 컬럼", desc: "*마스킹 습관*", ex: "필요한 열만", color: emerald }
+    note: "번호는 이 장의 쪽 순서입니다"
+
+  - file: p09-0-cards-map.png
+    kicker: 09 · 한눈에
+    layout: cards
+    columns: 3
+    title: "*AI와 함께 쓰는 SQL*"
+    subtitle: "맡기고 검증"
+    cards:
+      - { icon: "💬", title: "1. 말로 쿼리", desc: "*표 구조 알려 주기*", ex: "요청 틀", color: cyan }
+      - { icon: "🔎", title: "2. 쿼리 검증", desc: "*읽기→실행→비교*", ex: "경계 확인", color: amber }
+      - { icon: "🚫", title: "3. 넣으면 안 되는 것", desc: "*키·접속 주소*", ex: "실제 개인정보", color: emerald }
+    note: "번호는 이 장의 쪽 순서입니다"
+
+  - file: p10-0-cards-map.png
+    kicker: 10 · 한눈에
+    layout: cards
+    columns: 3
+    title: "*실전 사례*"
+    subtitle: "처음부터 끝까지"
+    cards:
+      - { icon: "💰", title: "1. 매출 분석", desc: "*가격×수량*", ex: "완료만", color: cyan }
+      - { icon: "👤", title: "2. 고객 분석", desc: "*LEFT JOIN*", ex: "주문 없는 고객", color: amber }
+      - { icon: "📦", title: "3. 재고 점검", desc: "*재고 없는 상품*", ex: "LEFT JOIN", color: emerald }
+    note: "번호는 이 장의 쪽 순서입니다"
+
+  - file: p11-0-cards-map.png
+    kicker: 11 · 한눈에
+    layout: cards
+    columns: 3
+    title: "*SQL 밖의 저장소*"
+    subtitle: "맛보기"
+    cards:
+      - { icon: "🧺", title: "1. 표로 담기 어려움", desc: "*모양이 제각각*", ex: "데이터", color: cyan }
+      - { icon: "🗃️", title: "2. NoSQL 네 가지", desc: "*문서·키-값·컬럼·그래프*", ex: "종류", color: amber }
+      - { icon: "⚖️", title: "3. 고르는 기준", desc: "*질문 세 가지*", ex: "모양·관계", color: emerald }
+      - { icon: "🔁", title: "4. 같은 질문 두 방식", desc: "*고객별 주문*", ex: "비교", color: violet }
+      - { icon: "🌉", title: "5. 섞어 쓰기", desc: "*키로 연결*", ex: "개인정보 주의", color: red }
+    note: "번호는 이 장의 쪽 순서입니다"
+
+  - file: p90-0-cards-map.png
+    kicker: 90 · 한눈에
+    layout: cards
+    columns: 3
+    title: "*찾아보는 쪽*"
+    subtitle: "부록"
+    cards:
+      - { icon: "📑", title: "1. 문법 한눈에", desc: "*쓰는 순서*", ex: "SELECT→ORDER BY", color: cyan }
+      - { icon: "🆘", title: "2. 자주 나는 오류", desc: "*메시지를 그대로 읽기*", ex: "원인과 해결", color: amber }
+      - { icon: "🖼️", title: "3. 조인 그림 모음", desc: "*INNER·LEFT 등*", ex: "한 장씩", color: emerald }
+      - { icon: "🔄", title: "4. 오라클 대응표", desc: "*확인한 항목만*", ex: "빈칸은 미확인", color: violet }
+      - { icon: "🔤", title: "5. 용어집", desc: "*찾기 쉬운 순서*", ex: "쪽 번호", color: red }
+    note: "번호는 이 장의 쪽 순서입니다"
